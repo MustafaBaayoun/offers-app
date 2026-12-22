@@ -1,1 +1,12 @@
 project_id = "offers-app"
+
+[auth.email]
+enable_confirmations = true
+
+[auth.email.template.confirmation]
+subject = "Your Offers code | رمز عروض"
+content_path = "./supabase/templates/confirmation.html"
+
+[auth.email.template.recovery]
+subject = "Reset your Offers password | إعادة تعيين كلمة المرور"
+content_path = "./supabase/templates/recovery.html"
