@@ -12,6 +12,10 @@ const en = {
   showStaff: "Show this to the staff", newCodeIn: "New code in", redeemed: "Coupon redeemed. Enjoy!",
   language: "العربية", logout: "Log out", deleteAccount: "Delete my account",
   deleteWarning: "This deletes your account and coupons for good.", deleteConfirm: "Yes, delete it", cancel: "Cancel",
+  games: "Games", play: "Play", playAgain: "Play again", ready: "Ready?", score: "Score", best: "Best",
+  birdGame: "Little Bird", birdHelp: "Tap to flap. Fly between the pipes.",
+  roadGame: "Cross the Road", roadHelp: "Tap to hop forward. Use the arrows to dodge the cars.",
+  left: "Left", right: "Right", forward: "Forward", back: "Back",
 };
 export type Strings = typeof en;
 
@@ -27,6 +31,10 @@ const ar: Strings = {
   showStaff: "أظهر هذا الرمز للموظف", newCodeIn: "رمز جديد خلال", redeemed: "تم صرف القسيمة. بالهناء!",
   language: "English", logout: "تسجيل الخروج", deleteAccount: "حذف حسابي",
   deleteWarning: "سيُحذف حسابك وقسائمك نهائيًا.", deleteConfirm: "نعم، احذفه", cancel: "إلغاء",
+  games: "الألعاب", play: "العب", playAgain: "العب مرة أخرى", ready: "جاهز؟", score: "النتيجة", best: "أفضل نتيجة",
+  birdGame: "العصفور الصغير", birdHelp: "اضغط ليرفرف العصفور، ومرّ بين الأنابيب.",
+  roadGame: "اعبر الطريق", roadHelp: "اضغط للقفز إلى الأمام، واستخدم الأسهم لتفادي السيارات.",
+  left: "يسار", right: "يمين", forward: "إلى الأمام", back: "إلى الخلف",
 };
 
 export const strings: Record<Lang, Strings> = { en, ar };

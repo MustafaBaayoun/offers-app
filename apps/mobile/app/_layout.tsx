@@ -18,6 +18,8 @@ function Screens() {
         <Stack.Protected guard={!!session}>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="coupon/[id]" options={{ title: t.coupons }} />
+          <Stack.Screen name="game/bird" />
+          <Stack.Screen name="game/road" />
         </Stack.Protected>
         <Stack.Protected guard={!session}>
           <Stack.Screen name="login" options={{ headerShown: false }} />

@@ -1,62 +1,33 @@
-import { errorText, offerTitle, periodLabel, type Period } from "@offers/shared";
-import { useRouter } from "expo-router";
-import { useState } from "react";
-import { ActivityIndicator, FlatList, Text, View } from "react-native";
+import { useFocusEffect, useRouter } from "expo-router";
+import { useCallback, useState } from "react";
+import { ScrollView } from "react-native";
+import { loadBest, type GameName } from "../../lib/games/ui";
 import { useApp } from "../../lib/session";
-import { supabase } from "../../lib/supabase";
-import { Button, Card, Txt, formatDay, styles } from "../../lib/ui";
-import { useList } from "../../lib/useList";
+import { Button, Card, Txt, styles } from "../../lib/ui";
 
-type Offer = {
-  id: string; title_en: string; title_ar: string; percent_off: number; period: Period; ends_at: string;
-  businesses: { name: string; city: string } | null;
-};
-
-export default function Offers() {
-  const { lang, t } = useApp();
+export default function Games() {
+  const { t } = useApp();
   const router = useRouter();
-  const [busy, setBusy] = useState<string | null>(null);
-  const [problem, setProblem] = useState<{ id: string; text: string } | null>(null);
-  const { items, failed, refreshing, refresh } = useList<Offer>(() => {
-    const now = new Date().toISOString();
-    return supabase
-      .from("offers")
-      .select("id, title_en, title_ar, percent_off, period, ends_at, businesses(name, city)")
-      .eq("status", "live").lte("starts_at", now).gt("ends_at", now)
-      .order("created_at", { ascending: false })
-      .limit(100)
-      .overrideTypes<Offer[], { merge: false }>();
-  });
+  const [best, setBest] = useState<Record<GameName, number>>({ bird: 0, road: 0 });
 
-  const claim = async (id: string) => {
-    setBusy(id);
-    setProblem(null);
-    const { data, error } = await supabase.rpc("claim_offer", { p_offer_id: id });
-    setBusy(null);
-    if (error) setProblem({ id, text: errorText(error, lang) });
-    else router.push({ pathname: "/coupon/[id]", params: { id: data as string } });
-  };
+  useFocusEffect(useCallback(() => {
+    Promise.all([loadBest("bird"), loadBest("road")]).then(([bird, road]) => setBest({ bird, road }));
+  }, []));
 
-  if (!items && !failed) return <ActivityIndicator style={styles.screen} />;
+  const games = [
+    { name: "bird", href: "/game/bird", title: t.birdGame, help: t.birdHelp },
+    { name: "road", href: "/game/road", title: t.roadGame, help: t.roadHelp },
+  ] as const;
   return (
-    <FlatList style={styles.screen} contentContainerStyle={styles.content}
-      data={items ?? []} keyExtractor={(offer) => offer.id} refreshing={refreshing} onRefresh={refresh}
-      ListHeaderComponent={failed ? <Txt error>{errorText({}, lang)}</Txt> : undefined}
-      ListEmptyComponent={failed ? undefined : <Txt muted>{t.noOffers}</Txt>}
-      renderItem={({ item }) => (
-        <Card>
-          <View style={styles.row}>
-            <View style={{ flex: 1, gap: 2 }}>
-              <Txt title>{offerTitle(item, lang)}</Txt>
-              <Txt muted>{item.businesses?.name}, {item.businesses?.city}</Txt>
-            </View>
-            <Text style={styles.percent}>{item.percent_off}%</Text>
-          </View>
-          <Txt muted>{periodLabel[lang][item.period]} · {t.until} {formatDay(item.ends_at)}</Txt>
-          {problem?.id === item.id && <Txt error>{problem.text}</Txt>}
-          <Button label={t.claim} busy={busy === item.id} onPress={() => claim(item.id)} />
+    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+      {games.map((game) => (
+        <Card key={game.name}>
+          <Txt title>{game.title}</Txt>
+          <Txt muted>{game.help}</Txt>
+          {best[game.name] > 0 && <Txt>{t.best}: {best[game.name]}</Txt>}
+          <Button label={t.play} onPress={() => router.push(game.href)} />
         </Card>
-      )}
-    />
+      ))}
+    </ScrollView>
   );
 }
