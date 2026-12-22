@@ -1,0 +1,28 @@
+import { Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import { View } from "react-native";
+import { AppProvider, useApp } from "../lib/session";
+import { colors } from "../lib/ui";
+
+export default function RootLayout() {
+  return <AppProvider><Screens /></AppProvider>;
+}
+
+function Screens() {
+  const { session, ready, lang, t } = useApp();
+  if (!ready) return null;
+  return (
+    <View style={{ flex: 1, direction: lang === "ar" ? "rtl" : "ltr" }}>
+      <StatusBar style="dark" />
+      <Stack screenOptions={{ headerTintColor: colors.brand, headerBackButtonDisplayMode: "minimal" }}>
+        <Stack.Protected guard={!!session}>
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="coupon/[id]" options={{ title: t.coupons }} />
+        </Stack.Protected>
+        <Stack.Protected guard={!session}>
+          <Stack.Screen name="login" options={{ headerShown: false }} />
+        </Stack.Protected>
+      </Stack>
+    </View>
+  );
+}

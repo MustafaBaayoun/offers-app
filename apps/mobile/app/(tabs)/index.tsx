@@ -1,0 +1,62 @@
+import { errorText, offerTitle, periodLabel, type Period } from "@offers/shared";
+import { useRouter } from "expo-router";
+import { useState } from "react";
+import { ActivityIndicator, FlatList, Text, View } from "react-native";
+import { useApp } from "../../lib/session";
+import { supabase } from "../../lib/supabase";
+import { Button, Card, Txt, formatDay, styles } from "../../lib/ui";
+import { useList } from "../../lib/useList";
+
+type Offer = {
+  id: string; title_en: string; title_ar: string; percent_off: number; period: Period; ends_at: string;
+  businesses: { name: string; city: string } | null;
+};
+
+export default function Offers() {
+  const { lang, t } = useApp();
+  const router = useRouter();
+  const [busy, setBusy] = useState<string | null>(null);
+  const [problem, setProblem] = useState<{ id: string; text: string } | null>(null);
+  const { items, failed, refreshing, refresh } = useList<Offer>(() => {
+    const now = new Date().toISOString();
+    return supabase
+      .from("offers")
+      .select("id, title_en, title_ar, percent_off, period, ends_at, businesses(name, city)")
+      .eq("status", "live").lte("starts_at", now).gt("ends_at", now)
+      .order("created_at", { ascending: false })
+      .limit(100)
+      .overrideTypes<Offer[], { merge: false }>();
+  });
+
+  const claim = async (id: string) => {
+    setBusy(id);
+    setProblem(null);
+    const { data, error } = await supabase.rpc("claim_offer", { p_offer_id: id });
+    setBusy(null);
+    if (error) setProblem({ id, text: errorText(error, lang) });
+    else router.push({ pathname: "/coupon/[id]", params: { id: data as string } });
+  };
+
+  if (!items && !failed) return <ActivityIndicator style={styles.screen} />;
+  return (
+    <FlatList style={styles.screen} contentContainerStyle={styles.content}
+      data={items ?? []} keyExtractor={(offer) => offer.id} refreshing={refreshing} onRefresh={refresh}
+      ListHeaderComponent={failed ? <Txt error>{errorText({}, lang)}</Txt> : undefined}
+      ListEmptyComponent={failed ? undefined : <Txt muted>{t.noOffers}</Txt>}
+      renderItem={({ item }) => (
+        <Card>
+          <View style={styles.row}>
+            <View style={{ flex: 1, gap: 2 }}>
+              <Txt title>{offerTitle(item, lang)}</Txt>
+              <Txt muted>{item.businesses?.name}, {item.businesses?.city}</Txt>
+            </View>
+            <Text style={styles.percent}>{item.percent_off}%</Text>
+          </View>
+          <Txt muted>{periodLabel[lang][item.period]} · {t.until} {formatDay(item.ends_at)}</Txt>
+          {problem?.id === item.id && <Txt error>{problem.text}</Txt>}
+          <Button label={t.claim} busy={busy === item.id} onPress={() => claim(item.id)} />
+        </Card>
+      )}
+    />
+  );
+}
