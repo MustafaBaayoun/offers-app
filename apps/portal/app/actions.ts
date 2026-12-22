@@ -102,9 +102,12 @@ export async function createOffer(_: FormState, form: FormData): Promise<FormSta
   const period = text(form, "period") as Period;
   const lastDay = text(form, "ends");
   if (!periods.includes(period) || !/^\d{4}-\d{2}-\d{2}$/.test(lastDay)) return { error: errorText({}, lang) };
+  const percent_off = Number(form.get("percent"));
+  const points_price = Number(form.get("points"));
+  if (points_price > 0 && percent_off > 25) return { error: t.pointsHelp };
   const { error } = await (await supabase()).from("offers").insert({
     business_id: business.id, title_en, title_ar, period, status: "live",
-    percent_off: Number(form.get("percent")),
+    percent_off, points_price,
     // Postgres applies Beirut's own clock changes; the offer runs to the end of the chosen day.
     ends_at: `${lastDay} 23:59:59 Asia/Beirut`,
     max_claims: text(form, "limit") ? Number(form.get("limit")) : null,

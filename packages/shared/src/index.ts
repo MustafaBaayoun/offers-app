@@ -15,6 +15,7 @@ const errors = {
   must_be_18: ["You must be 18 or older to claim offers.", "يجب أن يكون عمرك 18 سنة أو أكثر للحصول على العروض."],
   offer_unavailable: ["This offer is no longer available.", "هذا العرض لم يعد متاحًا."],
   offer_sold_out: ["All coupons for this offer are taken.", "نفدت قسائم هذا العرض."],
+  not_enough_points: ["You do not have enough points for this coupon.", "ليست لديك نقاط كافية لهذه القسيمة."],
   already_claimed: ["You already have this coupon.", "لديك هذه القسيمة بالفعل."],
   coupon_unavailable: ["This coupon was used or has expired.", "هذه القسيمة مستعملة أو منتهية الصلاحية."],
   code_invalid: ["This code is wrong, used or expired.", "هذا الرمز خاطئ أو مستعمل أو منتهي الصلاحية."],
