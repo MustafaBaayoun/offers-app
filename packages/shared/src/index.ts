@@ -25,6 +25,11 @@ const errors = {
   user_already_exists: ["This email already has an account.", "هذا البريد الإلكتروني لديه حساب بالفعل."],
   weak_password: ["Use at least 8 characters for the password.", "استخدم 8 أحرف على الأقل لكلمة المرور."],
   email_not_confirmed: ["Confirm your email first, then log in.", "أكّد بريدك الإلكتروني أولًا ثم سجّل الدخول."],
+  otp_expired: ["This code is wrong or has expired.", "هذا الرمز خاطئ أو منتهي الصلاحية."],
+  over_email_send_rate_limit: ["Too many emails sent. Wait a few minutes, then try again.", "أُرسلت رسائل كثيرة. انتظر بضع دقائق ثم حاول مرة أخرى."],
+  email_address_not_authorized: ["We cannot send email to this address yet.", "لا يمكننا إرسال رسائل إلى هذا العنوان بعد."],
+  email_address_invalid: ["Enter a valid email address.", "أدخل بريدًا إلكترونيًا صحيحًا."],
+  validation_failed: ["Enter a valid email address.", "أدخل بريدًا إلكترونيًا صحيحًا."],
   unknown: ["Something went wrong. Please try again.", "حدث خطأ. حاول مرة أخرى."],
 } satisfies Record<string, [string, string]>;
 

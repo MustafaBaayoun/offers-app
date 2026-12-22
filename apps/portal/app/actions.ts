@@ -1,13 +1,14 @@
 "use server";
 
 import { errorText, periods, type Currency, type Period } from "@offers/shared";
+import { createClient } from "@supabase/supabase-js";
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getLang, getStrings } from "@/lib/i18n";
 import { requireBusiness, supabase } from "@/lib/supabase";
 
-export type FormState = { error?: string; notice?: string } | null;
+export type FormState = { error?: string } | null;
 
 // The header depends on the login and the business, so refresh the layout along with the page.
 function goTo(path: string): never {
@@ -17,20 +18,59 @@ function goTo(path: string): never {
 
 const text = (form: FormData, key: string) => String(form.get(key) ?? "").trim();
 
-export async function authenticate(_: FormState, form: FormData): Promise<FormState> {
+export type AuthView = {
+  step: "login" | "signup" | "confirm" | "forgot" | "reset";
+  email: string;
+  error?: string;
+  notice?: string;
+};
+
+export async function authenticate(form: FormData): Promise<AuthView> {
   const { lang, t } = await getStrings();
-  const client = await supabase();
-  const credentials = { email: text(form, "email"), password: String(form.get("password") ?? "") };
-  if (form.get("mode") === "signup") {
-    if (credentials.password.length < 8) return { error: errorText({ code: "weak_password" }, lang) };
-    const { data, error } = await client.auth.signUp(credentials);
-    if (error) return { error: errorText(error, lang) };
-    if (!data.session) return { notice: t.checkEmail };
+  const { auth } = await supabase();
+  const email = text(form, "email");
+  const password = String(form.get("password") ?? "");
+  const token = text(form, "code");
+  const step = text(form, "step") as AuthView["step"];
+  const resend = form.get("intent") === "resend";
+  const fail = (error: { code?: string; message?: string }): AuthView => ({ step, email, error: errorText(error, lang) });
+
+  if ((step === "signup" || (step === "reset" && !resend)) && password.length < 8) return fail({ code: "weak_password" });
+
+  if (step === "signup") {
+    const { data, error } = await auth.signUp({ email, password });
+    if (error) return fail(error);
+    if (!data.session) return { step: "confirm", email };
+  } else if (step === "confirm" && resend) {
+    const { error } = await auth.resend({ type: "signup", email });
+    return error ? fail(error) : { step, email, notice: t.resent };
+  } else if (step === "confirm") {
+    const { error } = await auth.verifyOtp({ type: "signup", email, token });
+    if (error) return fail(error);
+  } else if (step === "forgot" || resend) {
+    const { error } = await auth.resetPasswordForEmail(email);
+    return error ? fail(error) : { step: "reset", email, notice: resend ? t.resent : undefined };
   } else {
-    const { error } = await client.auth.signInWithPassword(credentials);
-    if (error) return { error: errorText(error, lang) };
+    if (step === "reset") {
+      const error = await resetPassword(email, token, password);
+      if (error) return fail(error);
+    }
+    const { error } = await auth.signInWithPassword({ email, password });
+    if (error?.code === "email_not_confirmed") return { step: "confirm", email, error: errorText(error, lang) };
+    if (error) return fail(error);
   }
   goTo("/");
+}
+
+// Uses its own short-lived login, so a failed change never leaves the visitor signed in with the old password.
+async function resetPassword(email: string, token: string, password: string) {
+  const { auth } = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_KEY!, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+  const verified = await auth.verifyOtp({ type: "recovery", email, token });
+  if (verified.error) return verified.error;
+  const { error } = await auth.updateUser({ password });
+  return error?.code === "same_password" ? null : error;
 }
 
 export async function logout() {

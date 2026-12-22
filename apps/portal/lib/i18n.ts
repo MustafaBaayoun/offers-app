@@ -4,7 +4,9 @@ import { cookies } from "next/headers";
 const en = {
   portal: "Business portal", login: "Log in", signup: "Create account", logout: "Log out",
   email: "Email", password: "Password", haveAccount: "I already have an account", noAccount: "Create a new account",
-  checkEmail: "Check your email to confirm your account, then log in.",
+  checkEmail: "We sent an email to", code6: "Code from the email", confirmEmail: "Confirm email", resend: "Send a new email", resent: "We sent a new email.",
+  codeHelp: "If the email has a link and no code, open the link and then log in. No email? Check spam, or you may already have an account.",
+  forgot: "Forgot your password?", sendCode: "Send reset email", newPassword: "New password", savePassword: "Save password", backToLogin: "Back to log in",
   dashboard: "Dashboard", offers: "Offers", redeem: "Redeem", admin: "Admin",
   startTitle: "Tell us about your business", name: "Business name", category: "Category", city: "City",
   phone: "Phone", save: "Save",
@@ -26,7 +28,9 @@ export type Strings = typeof en;
 const ar: Strings = {
   portal: "بوابة المتاجر", login: "تسجيل الدخول", signup: "إنشاء حساب", logout: "تسجيل الخروج",
   email: "البريد الإلكتروني", password: "كلمة المرور", haveAccount: "لدي حساب", noAccount: "إنشاء حساب جديد",
-  checkEmail: "افتح بريدك الإلكتروني لتأكيد الحساب، ثم سجّل الدخول.",
+  checkEmail: "أرسلنا رسالة إلى", code6: "الرمز من الرسالة", confirmEmail: "تأكيد البريد", resend: "إرسال رسالة جديدة", resent: "أرسلنا رسالة جديدة.",
+  codeHelp: "إذا كان في الرسالة رابط بلا رمز، فافتح الرابط ثم سجّل الدخول. لم تصلك رسالة؟ تحقق من البريد غير المرغوب فيه، أو قد يكون لديك حساب بالفعل.",
+  forgot: "نسيت كلمة المرور؟", sendCode: "إرسال رسالة إعادة التعيين", newPassword: "كلمة المرور الجديدة", savePassword: "حفظ كلمة المرور", backToLogin: "العودة إلى تسجيل الدخول",
   dashboard: "لوحة المتابعة", offers: "العروض", redeem: "صرف قسيمة", admin: "الإدارة",
   startTitle: "أخبرنا عن متجرك", name: "اسم المتجر", category: "الفئة", city: "المدينة",
   phone: "الهاتف", save: "حفظ",

@@ -20,6 +20,14 @@ To make someone an admin, run this in the Supabase SQL editor. Admins approve bu
 insert into admins select id from auth.users where email = 'you@example.com';
 ```
 
+## Email
+
+People confirm their email and reset their password with a code. Supabase's built-in email only reaches your own team, and new free projects cannot edit its templates, so set up a provider before launch:
+
+1. Verify your domain with an email provider, such as [Resend](https://resend.com/docs/knowledge-base/getting-started-with-resend-and-supabase), and connect it to the Supabase project.
+2. In Supabase, open Authentication, then Emails. Paste `supabase/templates/confirmation.html` into "Confirm sign up" and `supabase/templates/recovery.html` into "Reset password". The subjects are in `supabase/config.toml`.
+3. Raise the hourly email limit under Authentication, Rate Limits, if you need more than the default.
+
 ## Checks
 
 - `pnpm typecheck`
