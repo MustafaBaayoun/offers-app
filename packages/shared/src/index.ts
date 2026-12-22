@@ -1,0 +1,46 @@
+export type Lang = "en" | "ar";
+export type Period = "daily" | "weekly" | "monthly" | "seasonal";
+export type Currency = "USD" | "LBP";
+export type BusinessStatus = "pending" | "approved" | "blocked";
+
+export const periods: Period[] = ["daily", "weekly", "monthly", "seasonal"];
+
+export const periodLabel: Record<Lang, Record<Period, string>> = {
+  en: { daily: "Daily", weekly: "Weekly", monthly: "Monthly", seasonal: "Seasonal" },
+  ar: { daily: "يومي", weekly: "أسبوعي", monthly: "شهري", seasonal: "موسمي" },
+};
+
+// Keys are the messages raised by the database functions.
+const errors = {
+  must_be_18: ["You must be 18 or older to claim offers.", "يجب أن يكون عمرك 18 سنة أو أكثر للحصول على العروض."],
+  offer_unavailable: ["This offer is no longer available.", "هذا العرض لم يعد متاحًا."],
+  offer_sold_out: ["All coupons for this offer are taken.", "نفدت قسائم هذا العرض."],
+  already_claimed: ["You already have this coupon.", "لديك هذه القسيمة بالفعل."],
+  coupon_unavailable: ["This coupon was used or has expired.", "هذه القسيمة مستعملة أو منتهية الصلاحية."],
+  code_invalid: ["This code is wrong, used or expired.", "هذا الرمز خاطئ أو مستعمل أو منتهي الصلاحية."],
+  bill_invalid: ["Enter a valid bill total.", "أدخل قيمة فاتورة صحيحة."],
+  already_has_business: ["Your account already has a business.", "حسابك مرتبط بمتجر بالفعل."],
+  owns_business: ["This account owns a business. Contact us to close it first.", "هذا الحساب يملك متجرًا. تواصل معنا لإغلاقه أولًا."],
+  invalid_credentials: ["Wrong email or password.", "البريد الإلكتروني أو كلمة المرور غير صحيحة."],
+  user_already_exists: ["This email already has an account.", "هذا البريد الإلكتروني لديه حساب بالفعل."],
+  weak_password: ["Use at least 8 characters for the password.", "استخدم 8 أحرف على الأقل لكلمة المرور."],
+  email_not_confirmed: ["Confirm your email first, then log in.", "أكّد بريدك الإلكتروني أولًا ثم سجّل الدخول."],
+  unknown: ["Something went wrong. Please try again.", "حدث خطأ. حاول مرة أخرى."],
+} satisfies Record<string, [string, string]>;
+
+export function errorText(error: { message?: string; code?: string }, lang: Lang): string {
+  const keys = Object.keys(errors) as (keyof typeof errors)[];
+  const key = keys.find((k) => k === error.code || k === error.message) ?? "unknown";
+  return errors[key][lang === "ar" ? 1 : 0];
+}
+
+export function money(amount: number, currency: Currency, lang: Lang): string {
+  const digits = currency === "LBP" ? 0 : 2;
+  const text = amount.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  if (currency === "USD") return `$${text}`;
+  return lang === "ar" ? `${text} ل.ل.` : `LBP ${text}`;
+}
+
+export function offerTitle(offer: { title_en: string; title_ar: string }, lang: Lang): string {
+  return lang === "ar" ? offer.title_ar || offer.title_en : offer.title_en || offer.title_ar;
+}

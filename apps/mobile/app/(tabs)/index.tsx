@@ -1,0 +1,33 @@
+import { useFocusEffect, useRouter } from "expo-router";
+import { useCallback, useState } from "react";
+import { ScrollView } from "react-native";
+import { loadBest, type GameName } from "../../lib/games/ui";
+import { useApp } from "../../lib/session";
+import { Button, Card, Txt, styles } from "../../lib/ui";
+
+export default function Games() {
+  const { t } = useApp();
+  const router = useRouter();
+  const [best, setBest] = useState<Record<GameName, number>>({ bird: 0, road: 0 });
+
+  useFocusEffect(useCallback(() => {
+    Promise.all([loadBest("bird"), loadBest("road")]).then(([bird, road]) => setBest({ bird, road }));
+  }, []));
+
+  const games = [
+    { name: "bird", href: "/game/bird", title: t.birdGame, help: t.birdHelp },
+    { name: "road", href: "/game/road", title: t.roadGame, help: t.roadHelp },
+  ] as const;
+  return (
+    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+      {games.map((game) => (
+        <Card key={game.name}>
+          <Txt title>{game.title}</Txt>
+          <Txt muted>{game.help}</Txt>
+          {best[game.name] > 0 && <Txt>{t.best}: {best[game.name]}</Txt>}
+          <Button label={t.play} onPress={() => router.push(game.href)} />
+        </Card>
+      ))}
+    </ScrollView>
+  );
+}

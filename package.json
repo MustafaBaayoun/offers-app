@@ -1,0 +1,12 @@
+{
+  "name": "offers-app",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "portal": "pnpm --filter portal dev",
+    "mobile": "pnpm --filter mobile start",
+    "typecheck": "pnpm -r typecheck",
+    "test:db": "bash supabase/tests/run.sh"
+  }
+}

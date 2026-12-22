@@ -1,0 +1,63 @@
+import type { ReactNode } from "react";
+import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View, type TextInputProps } from "react-native";
+import { useApp } from "./session";
+
+export const colors = {
+  ink: "#17201c", muted: "#5d6a64", line: "#d9e0dc", paper: "#ffffff", ground: "#f4f7f5", brand: "#0b6b4f", bad: "#a3231f",
+};
+
+export function Button({ label, onPress, busy, kind = "main" }: {
+  label: string; onPress: () => void; busy?: boolean; kind?: "main" | "plain" | "danger";
+}) {
+  const color = kind === "main" ? "#fff" : kind === "danger" ? colors.bad : colors.brand;
+  return (
+    <Pressable accessibilityRole="button" disabled={busy} onPress={onPress}
+      style={({ pressed }) => [styles.button, kind === "main" && styles.main, (pressed || busy) && { opacity: 0.6 }]}>
+      {busy ? <ActivityIndicator color={color} /> : <Text style={[styles.buttonText, { color }]}>{label}</Text>}
+    </Pressable>
+  );
+}
+
+export function Field({ label, ...props }: TextInputProps & { label: string }) {
+  return (
+    <View style={{ gap: 4 }}>
+      <Txt muted>{label}</Txt>
+      <TextInput accessibilityLabel={label} style={styles.input} placeholderTextColor={colors.muted} {...props} />
+    </View>
+  );
+}
+
+export function Txt({ children, muted, error, title }: {
+  children: ReactNode; muted?: boolean; error?: boolean; title?: boolean;
+}) {
+  const { lang } = useApp();
+  return (
+    <Text accessibilityRole={error ? "alert" : title ? "header" : undefined}
+      style={[styles.text, { writingDirection: lang === "ar" ? "rtl" : "ltr" },
+        muted && { color: colors.muted, fontSize: 14 }, error && { color: colors.bad }, title && styles.title]}>
+      {children}
+    </Text>
+  );
+}
+
+export function Card({ children }: { children: ReactNode }) {
+  return <View style={styles.card}>{children}</View>;
+}
+
+export function formatDay(iso: string): string {
+  return new Date(iso).toLocaleDateString("en-GB", { timeZone: "Asia/Beirut", day: "numeric", month: "short" });
+}
+
+export const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: colors.ground },
+  content: { padding: 16, gap: 12 },
+  card: { backgroundColor: colors.paper, borderColor: colors.line, borderWidth: 1, borderRadius: 12, padding: 16, gap: 10 },
+  text: { fontSize: 16, color: colors.ink },
+  title: { fontSize: 20, fontWeight: "700" },
+  percent: { fontSize: 28, fontWeight: "800", color: colors.brand },
+  row: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 },
+  button: { minHeight: 48, borderRadius: 10, alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
+  main: { backgroundColor: colors.brand },
+  buttonText: { fontSize: 16, fontWeight: "600" },
+  input: { backgroundColor: colors.paper, borderColor: "#a9b5af", borderWidth: 1, borderRadius: 10, padding: 12, fontSize: 16, color: colors.ink },
+});

@@ -23,4 +23,5 @@ insert into admins select id from auth.users where email = 'you@example.com';
 ## Checks
 
 - `pnpm typecheck`
+- `pnpm --filter mobile test` runs the game tests.
 - `pnpm test:db` runs the database tests in a throwaway database on a local Postgres 16 or newer.
