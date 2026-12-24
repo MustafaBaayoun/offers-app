@@ -10,6 +10,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   slug: config.slug!,
   plugins: [
     ...(config.plugins ?? []),
+    // Shrinking the release build removes a WorkManager class that the ads code needs, so the app crashes on opening.
+    ["expo-build-properties", { android: { enableMinifyInReleaseBuilds: false } }],
     ["react-native-google-mobile-ads", {
       androidAppId: process.env.ADMOB_ANDROID_APP_ID || TEST_ANDROID_APP,
       iosAppId: process.env.ADMOB_IOS_APP_ID || TEST_IOS_APP,
