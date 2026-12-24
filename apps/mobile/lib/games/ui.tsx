@@ -2,6 +2,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AppState, Text, View, useWindowDimensions, type ViewStyle } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useRoundPoints } from "../rounds";
 import { useApp } from "../session";
 import { Button, Card, Txt, colors, styles } from "../ui";
 import { level, multiplierText, type Bonus } from "./bonus";
@@ -52,9 +53,10 @@ export function GameFrame({ name, phase, score, bonus, comboLeft, help, onStart,
   /** How much of the time to keep the combo is left, from 0 to 1. Leave it out if the combo has no time limit. */
   comboLeft?: number; help: string; onStart: () => void; children: ReactNode; controls?: ReactNode;
 }) {
-  const { t } = useApp();
+  const { lang, t } = useApp();
   const [best, setBest] = useState(0);
   const [locked, setLocked] = useState(false);
+  const earned = useRoundPoints(phase);
   const comboColor = COMBO_COLORS[Math.ceil(level(bonus.combo) / 2.5)];
 
   useEffect(() => { loadBest(name).then(setBest); }, [name]);
@@ -110,6 +112,11 @@ export function GameFrame({ name, phase, score, bonus, comboLeft, help, onStart,
           <View style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0, justifyContent: "center", padding: 24 }}>
             <Card>
               <Txt title>{phase === "over" ? `${t.score}: ${score}` : t.ready}</Txt>
+              {phase === "over" && earned?.result === "granted" && (
+                <Text style={{ fontSize: 18, fontWeight: "700", color: colors.brand, writingDirection: lang === "ar" ? "rtl" : "ltr" }}>{t.roundEarned(earned.points)}</Text>
+              )}
+              {phase === "over" && earned?.result === "too_short" && <Txt muted>{t.roundTooShort}</Txt>}
+              {phase === "over" && earned?.result === "daily_limit" && <Txt muted>{t.roundsDone}</Txt>}
               {phase === "over" && bonus.longest > 0 && <Txt>{t.longestCombo}: {bonus.longest}</Txt>}
               {phase === "over" && bonus.extra > 0 && <Txt>{t.comboBonus}: {bonus.extra}</Txt>}
               <Txt muted>{help}</Txt>

@@ -28,7 +28,13 @@ People confirm their email and reset their password with a code. Supabase's buil
 2. In Supabase, open Authentication, then Emails. Paste `supabase/templates/confirmation.html` into "Confirm sign up" and `supabase/templates/recovery.html` into "Reset password". The subjects are in `supabase/config.toml`.
 3. Raise the hourly email limit under Authentication, Rate Limits, if you need more than the default.
 
-## Points and video ads
+## Points
+
+Points from games and video ads share one balance, which players spend on offers.
+
+A finished game round of at least 20 seconds gives 2 points, up to 10 rounds a day. The server times the round and never sees the score: Google Play does not allow loyalty points in games to depend on performance, and a phone could send a fake score. The numbers are in the `points_settings` table.
+
+### Video ads
 
 Players choose to watch a video ad and earn a fixed number of points. Google confirms each finished ad to the `ad-reward` function, which adds the points, so the phone never grants them itself. The rate and daily limit are in the `points_settings` table. Offers that cost points can give up to 25% off.
 

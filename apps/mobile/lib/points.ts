@@ -2,7 +2,7 @@ import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { supabase } from "./supabase";
 
-export type Points = { balance: number; points_per_ad: number; ads_left: number };
+export type Points = { balance: number; points_per_ad: number; ads_left: number; points_per_round: number; rounds_left: number; round_seconds: number };
 
 export async function fetchPoints(): Promise<Points | null> {
   const { data } = await supabase.rpc("my_points").maybeSingle<Points>();
