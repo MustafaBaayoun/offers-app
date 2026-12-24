@@ -4,12 +4,15 @@ import { AppState, Text, View, useWindowDimensions, type ViewStyle } from "react
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useApp } from "../session";
 import { Button, Card, Txt, colors, styles } from "../ui";
-import { multiplier, type Bonus } from "./bonus";
+import { level, multiplierText, type Bonus } from "./bonus";
 
 export type GameName = "bird" | "road";
 
 export async function loadBest(game: GameName): Promise<number> {
-  return Number(await AsyncStorage.getItem(`best:${game}`)) || 0;
+  const best = await AsyncStorage.getItem(`best-score:${game}`);
+  if (best !== null) return Number(best) || 0;
+  // Older versions gave 1 for each pipe or row, and now it is 10.
+  return Number(await AsyncStorage.getItem(`best:${game}`)) * 10 || 0;
 }
 
 /** Calls onFrame with the seconds since the last frame, while running and while the app is open. */
@@ -40,7 +43,7 @@ export function useScale(width: number, height: number, reserved: number): numbe
 }
 
 const HEART = "#c2304a";
-const COMBO_COLORS = ["#5d6a64", "#0b6b4f", "#2b6cb0", "#6b4fa0", "#b4470f"]; // One for each multiplier.
+const COMBO_COLORS = ["#5d6a64", "#0b6b4f", "#2b6cb0", "#6b4fa0", "#b4470f"]; // From the lowest multiplier to the highest.
 
 type Phase = "ready" | "playing" | "over";
 
@@ -52,14 +55,14 @@ export function GameFrame({ name, phase, score, bonus, comboLeft, help, onStart,
   const { t } = useApp();
   const [best, setBest] = useState(0);
   const [locked, setLocked] = useState(false);
-  const times = multiplier(bonus.combo);
+  const comboColor = COMBO_COLORS[Math.ceil(level(bonus.combo) / 2.5)];
 
   useEffect(() => { loadBest(name).then(setBest); }, [name]);
 
   useEffect(() => {
     if (phase !== "over") return;
     setBest((old) => {
-      if (score > old) AsyncStorage.setItem(`best:${name}`, String(score));
+      if (score > old) AsyncStorage.setItem(`best-score:${name}`, String(score));
       return Math.max(old, score);
     });
     // The last taps of a round must not press "Play again".
@@ -74,8 +77,8 @@ export function GameFrame({ name, phase, score, bonus, comboLeft, help, onStart,
         <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
           <Text style={styles.percent} accessibilityLabel={`${t.score} ${score}`}>{score}</Text>
           {phase === "playing" && bonus.combo > 0 && (
-            <Text style={{ backgroundColor: COMBO_COLORS[times - 1], color: "#fff", fontWeight: "700", borderRadius: 12, overflow: "hidden", paddingHorizontal: 10, paddingVertical: 3 }}>
-              {t.combo} {bonus.combo}{times > 1 ? ` · ×${times}` : ""}
+            <Text style={{ backgroundColor: comboColor, color: "#fff", fontWeight: "700", borderRadius: 12, overflow: "hidden", paddingHorizontal: 10, paddingVertical: 3 }}>
+              {t.combo} {bonus.combo}{level(bonus.combo) > 0 ? ` · ${multiplierText(bonus.combo)}` : ""}
             </Text>
           )}
         </View>
@@ -91,14 +94,14 @@ export function GameFrame({ name, phase, score, bonus, comboLeft, help, onStart,
         {phase === "playing" && (
           <View style={{ position: "absolute", top: 0, start: 0, end: 0, alignItems: "center", pointerEvents: "none" }}>
             <View style={{ height: 6, marginTop: 8, alignSelf: "stretch", marginHorizontal: 12 }}>
-              <View style={{ height: 6, borderRadius: 3, width: `${bonus.combo > 0 ? (comboLeft ?? 0) * 100 : 0}%`, backgroundColor: COMBO_COLORS[times - 1] }} />
+              <View style={{ height: 6, borderRadius: 3, width: `${bonus.combo > 0 ? (comboLeft ?? 0) * 100 : 0}%`, backgroundColor: comboColor }} />
             </View>
             {bonus.notice && (
               <Text accessibilityLiveRegion="polite" style={{
-                marginTop: 16, backgroundColor: bonus.notice.kind === "multiplier" ? COMBO_COLORS[times - 1] : HEART, color: "#fff",
+                marginTop: 16, backgroundColor: bonus.notice.kind === "multiplier" ? comboColor : HEART, color: "#fff",
                 fontSize: 20, fontWeight: "800", borderRadius: 18, overflow: "hidden", paddingHorizontal: 16, paddingVertical: 6,
               }}>
-                {bonus.notice.kind === "multiplier" ? `${t.combo} ×${times}` : bonus.notice.kind === "heart" ? `♥ ${t.heartEarned}` : `♥ ${t.saved}`}
+                {bonus.notice.kind === "multiplier" ? `${t.combo} ${multiplierText(bonus.combo)}` : bonus.notice.kind === "heart" ? `♥ ${t.heartEarned}` : `♥ ${t.saved}`}
               </Text>
             )}
           </View>

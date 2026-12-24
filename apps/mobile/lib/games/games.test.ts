@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { BIRD, FIELD, PIPE, flap, startBird, stepBird, type BirdGame } from "./bird.ts";
-import { NO_BONUS, addCombo, award, crash, multiplier } from "./bonus.ts";
+import { NO_BONUS, addCombo, award, crash, multiplierText } from "./bonus.ts";
 import { COLUMNS, carPositions, move, startRoad, stepRoad, type RoadGame } from "./road.ts";
 
 function seeded(seed: number) {
@@ -61,7 +61,7 @@ test("the chicken stays on the field and scores only new rows", () => {
   assert.equal(game.column, 0);
   assert.equal(move(game, "down").row, 0);
   const back = move(move(move(game, "up"), "down"), "up");
-  assert.equal(back.score, 1);
+  assert.equal(back.score, 10);
 });
 
 test("cars wrap around and never overlap", () => {
@@ -115,10 +115,10 @@ test("a parked chicken on a road gets hit", () => {
   assert.ok(game.over);
 });
 
-test("a longer combo multiplies the score, up to five times", () => {
-  assert.deepEqual([0, 3, 4, 8, 12, 16, 100].map(multiplier), [1, 1, 2, 3, 4, 5, 5]);
+test("every 4 steps of a combo raise the multiplier by 0.1, up to double", () => {
+  assert.deepEqual([0, 3, 4, 8, 36, 40, 100].map(multiplierText), ["×1.0", "×1.0", "×1.1", "×1.2", "×1.9", "×2.0", "×2.0"]);
   const game = award({ score: 10, bonus: { ...NO_BONUS, combo: 8 } });
-  assert.equal(game.score, 13);
+  assert.equal(game.score, 22);
   assert.equal(game.bonus.extra, 2);
 });
 
@@ -140,7 +140,7 @@ test("missing a star ends the bird's combo", () => {
   game = { ...game, y: 200, pipes: [pipe, ...game.pipes.slice(1)], bonus: { ...NO_BONUS, combo: 9 } };
   game = stepBird(game, DT);
   assert.equal(game.bonus.combo, 0);
-  assert.equal(game.score, 1);
+  assert.equal(game.score, 10);
 });
 
 test("a saved bird bounces off the ground and keeps its score", () => {
@@ -157,12 +157,12 @@ test("quick hops build a combo and waiting ends it", () => {
   let game: RoadGame = { ...startRoad(seeded(1)), lanes: Array.from({ length: 40 }, () => ({ road: false as const })) };
   for (let i = 0; i < 5; i++) game = move(game, "up");
   assert.equal(game.bonus.combo, 5);
-  assert.equal(game.score, 1 + 1 + 1 + 2 + 2);
+  assert.equal(game.score, 10 + 10 + 10 + 11 + 11);
   game = move(move(game, "down"), "up");
   assert.equal(game.bonus.combo, 5, "going back over old rows adds nothing");
   for (let i = 0; i < 60 * 2; i++) game = stepRoad(game, DT);
   assert.equal(game.bonus.combo, 0);
-  assert.equal(game.score, 7);
+  assert.equal(game.score, 52);
 });
 
 test("a saved chicken survives the car that hit it", () => {
