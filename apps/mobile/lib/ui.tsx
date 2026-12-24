@@ -6,14 +6,14 @@ export const colors = {
   ink: "#17201c", muted: "#5d6a64", line: "#d9e0dc", paper: "#ffffff", ground: "#f4f7f5", brand: "#0b6b4f", bad: "#a3231f",
 };
 
-export function Button({ label, onPress, busy, kind = "main" }: {
-  label: string; onPress: () => void; busy?: boolean; kind?: "main" | "plain" | "danger";
+export function Button({ label, icon, onPress, busy, kind = "main" }: {
+  label: string; icon?: ReactNode; onPress: () => void; busy?: boolean; kind?: "main" | "outline" | "plain" | "danger";
 }) {
   const color = kind === "main" ? "#fff" : kind === "danger" ? colors.bad : colors.brand;
   return (
     <Pressable accessibilityRole="button" disabled={busy} onPress={onPress}
-      style={({ pressed }) => [styles.button, kind === "main" && styles.main, (pressed || busy) && { opacity: 0.6 }]}>
-      {busy ? <ActivityIndicator color={color} /> : <Text style={[styles.buttonText, { color }]}>{label}</Text>}
+      style={({ pressed }) => [styles.button, kind === "main" && styles.main, kind === "outline" && styles.outline, (pressed || busy) && { opacity: 0.6 }]}>
+      {busy ? <ActivityIndicator color={color} /> : <>{icon}<Text style={[styles.buttonText, { color }]}>{label}</Text></>}
     </Pressable>
   );
 }
@@ -56,8 +56,9 @@ export const styles = StyleSheet.create({
   title: { fontSize: 20, fontWeight: "700" },
   percent: { fontSize: 28, fontWeight: "800", color: colors.brand },
   row: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 },
-  button: { minHeight: 48, borderRadius: 10, alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
+  button: { minHeight: 48, borderRadius: 10, flexDirection: "row", gap: 10, alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
   main: { backgroundColor: colors.brand },
+  outline: { borderColor: "#a9b5af", borderWidth: 1 },
   buttonText: { fontSize: 16, fontWeight: "600" },
   input: { backgroundColor: colors.paper, borderColor: "#a9b5af", borderWidth: 1, borderRadius: 10, padding: 12, fontSize: 16, color: colors.ink },
 });

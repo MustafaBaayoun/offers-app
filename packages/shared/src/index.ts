@@ -30,6 +30,9 @@ const errors = {
   over_email_send_rate_limit: ["Too many emails sent. Wait a few minutes, then try again.", "أُرسلت رسائل كثيرة. انتظر بضع دقائق ثم حاول مرة أخرى."],
   email_address_not_authorized: ["We cannot send email to this address yet.", "لا يمكننا إرسال رسائل إلى هذا العنوان بعد."],
   email_address_invalid: ["Enter a valid email address.", "أدخل بريدًا إلكترونيًا صحيحًا."],
+  sms_send_failed: ["We could not send a code to this number. Check it and try again.", "تعذّر إرسال رمز إلى هذا الرقم. تحقق منه وحاول مرة أخرى."],
+  over_sms_send_rate_limit: ["Too many codes sent. Wait a minute, then try again.", "أُرسلت رموز كثيرة. انتظر دقيقة ثم حاول مرة أخرى."],
+  birth_date_invalid: ["Enter your real birth date.", "أدخل تاريخ ميلادك الصحيح."],
   validation_failed: ["Enter a valid email address.", "أدخل بريدًا إلكترونيًا صحيحًا."],
   unknown: ["Something went wrong. Please try again.", "حدث خطأ. حاول مرة أخرى."],
 } satisfies Record<string, [string, string]>;

@@ -22,7 +22,7 @@ export default function Account() {
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
       <Card>
-        <Txt>{session?.user.email}</Txt>
+        <Txt>{session?.user.email || (session?.user.phone && `\u2066+${session.user.phone}\u2069`)}</Txt>
         <Button kind="plain" label={t.language} onPress={() => setLang(lang === "ar" ? "en" : "ar")} />
         <Button kind="plain" label={t.logout} onPress={() => supabase.auth.signOut({ scope: "local" })} />
       </Card>
