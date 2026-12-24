@@ -10,3 +10,7 @@ content_path = "./supabase/templates/confirmation.html"
 [auth.email.template.recovery]
 subject = "Reset your Offers password | إعادة تعيين كلمة المرور"
 content_path = "./supabase/templates/recovery.html"
+
+[functions.ad-reward]
+# AdMob calls this without a login. The function checks the signature of Google instead.
+verify_jwt = false

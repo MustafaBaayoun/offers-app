@@ -2,7 +2,7 @@ import { Stack } from "expo-router";
 import { useState } from "react";
 import { View } from "react-native";
 import Svg, { Path } from "react-native-svg";
-import { CAR_LENGTH, COLUMNS, carPositions, move, startRoad, stepRoad, type Move } from "../../lib/games/road";
+import { CAR_LENGTH, COLUMNS, COMBO_SECONDS, carPositions, move, startRoad, stepRoad, type Move } from "../../lib/games/road";
 import { GameFrame, Piece, TapArea, field, useFrames, useScale } from "../../lib/games/ui";
 import { useApp } from "../../lib/session";
 import { colors } from "../../lib/ui";
@@ -30,7 +30,8 @@ export default function RoadScreen() {
   return (
     <>
       <Stack.Screen options={{ title: t.roadGame }} />
-      <GameFrame name="road" score={game.score} help={t.roadHelp} phase={playing ? "playing" : started ? "over" : "ready"}
+      <GameFrame name="road" score={game.score} bonus={game.bonus} comboLeft={game.comboLeft / COMBO_SECONDS} help={t.roadHelp}
+        phase={playing ? "playing" : started ? "over" : "ready"}
         onStart={() => { setGame(startRoad()); setStarted(true); }}
         controls={
           <View style={{ direction: "ltr", flexDirection: "row", gap: 10 }}>
@@ -65,7 +66,8 @@ export default function RoadScreen() {
               </View>
             );
           })}
-          <Piece x={(game.column + 0.2) * cell} y={top(game.row) + cell * 0.2} width={cell * 0.6} height={cell * 0.6} color="#fff" radius={cell * 0.3}>
+          <Piece x={(game.column + 0.2) * cell} y={top(game.row) + cell * 0.2} width={cell * 0.6} height={cell * 0.6} color="#fff" radius={cell * 0.3}
+            opacity={game.bonus.safe > 0 ? 0.5 : 1}>
             <Piece x={cell * 0.22} y={-cell * 0.1} width={cell * 0.16} height={cell * 0.16} color="#d9542b" radius={cell * 0.08} />
             <Piece x={cell * 0.14} y={cell * 0.14} width={cell * 0.08} height={cell * 0.08} color="#17201c" radius={cell * 0.04} />
             <Piece x={cell * 0.38} y={cell * 0.14} width={cell * 0.08} height={cell * 0.08} color="#17201c" radius={cell * 0.04} />

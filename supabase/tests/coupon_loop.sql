@@ -3,21 +3,6 @@
 \set rival '''00000000-0000-0000-0000-000000000003'''
 \set admin '''00000000-0000-0000-0000-000000000004'''
 \set minor '''00000000-0000-0000-0000-000000000005'''
-\o /dev/null
-
-create function pg_temp.expect(p_ok boolean, p_what text) returns void language plpgsql as $$
-begin if p_ok is not true then raise exception 'FAILED: %', p_what; end if; end $$;
-
-create function pg_temp.expect_error(p_sql text, p_error text) returns void language plpgsql as $$
-begin
-  begin
-    execute p_sql;
-  exception when others then
-    if sqlerrm like '%' || p_error || '%' then return; end if;
-    raise exception 'FAILED: % gave "%", expected "%"', p_sql, sqlerrm, p_error;
-  end;
-  raise exception 'FAILED: % succeeded, expected "%"', p_sql, p_error;
-end $$;
 
 insert into auth.users values
   (:owner, '{}'), (:rival, '{}'), (:admin, '{"birth_date": "not a date"}'),

@@ -2,13 +2,15 @@ import { errorText, offerTitle, periodLabel, type Period } from "@offers/shared"
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { ActivityIndicator, FlatList, Text, View } from "react-native";
+import { PointsCard } from "../../lib/PointsCard";
+import { usePoints } from "../../lib/points";
 import { useApp } from "../../lib/session";
 import { supabase } from "../../lib/supabase";
 import { Button, Card, Txt, formatDay, styles } from "../../lib/ui";
 import { useList } from "../../lib/useList";
 
 type Offer = {
-  id: string; title_en: string; title_ar: string; percent_off: number; period: Period; ends_at: string;
+  id: string; title_en: string; title_ar: string; percent_off: number; points_price: number; period: Period; ends_at: string;
   businesses: { name: string; city: string } | null;
 };
 
@@ -17,11 +19,12 @@ export default function Offers() {
   const router = useRouter();
   const [busy, setBusy] = useState<string | null>(null);
   const [problem, setProblem] = useState<{ id: string; text: string } | null>(null);
+  const { points, reload } = usePoints();
   const { items, failed, refreshing, refresh } = useList<Offer>(() => {
     const now = new Date().toISOString();
     return supabase
       .from("offers")
-      .select("id, title_en, title_ar, percent_off, period, ends_at, businesses(name, city)")
+      .select("id, title_en, title_ar, percent_off, points_price, period, ends_at, businesses(name, city)")
       .eq("status", "live").lte("starts_at", now).gt("ends_at", now)
       .order("created_at", { ascending: false })
       .limit(100)
@@ -40,8 +43,8 @@ export default function Offers() {
   if (!items && !failed) return <ActivityIndicator style={styles.screen} />;
   return (
     <FlatList style={styles.screen} contentContainerStyle={styles.content}
-      data={items ?? []} keyExtractor={(offer) => offer.id} refreshing={refreshing} onRefresh={refresh}
-      ListHeaderComponent={failed ? <Txt error>{errorText({}, lang)}</Txt> : undefined}
+      data={items ?? []} keyExtractor={(offer) => offer.id} refreshing={refreshing} onRefresh={() => { refresh(); reload(); }}
+      ListHeaderComponent={failed ? <Txt error>{errorText({}, lang)}</Txt> : points ? <PointsCard points={points} reload={reload} /> : undefined}
       ListEmptyComponent={failed ? undefined : <Txt muted>{t.noOffers}</Txt>}
       renderItem={({ item }) => (
         <Card>
@@ -54,7 +57,7 @@ export default function Offers() {
           </View>
           <Txt muted>{periodLabel[lang][item.period]} · {t.until} {formatDay(item.ends_at)}</Txt>
           {problem?.id === item.id && <Txt error>{problem.text}</Txt>}
-          <Button label={t.claim} busy={busy === item.id} onPress={() => claim(item.id)} />
+          <Button label={item.points_price > 0 ? `${t.claim} · ${item.points_price} ${t.points}` : t.claim} busy={busy === item.id} onPress={() => claim(item.id)} />
         </Card>
       )}
     />
