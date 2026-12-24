@@ -15,9 +15,11 @@ const en = {
   language: "العربية", logout: "Log out", deleteAccount: "Delete my account",
   deleteWarning: "This deletes your account and coupons for good.", deleteConfirm: "Yes, delete it", cancel: "Cancel",
   games: "Games", play: "Play", playAgain: "Play again", ready: "Ready?", score: "Score", best: "Best",
-  birdGame: "Little Bird", birdHelp: "Tap to flap. Fly between the pipes.",
-  roadGame: "Cross the Road", roadHelp: "Tap to hop forward. Use the arrows to dodge the cars.",
+  birdGame: "Little Bird", birdHelp: "Tap to flap between the pipes. Catch stars in a row to multiply your score.",
+  roadGame: "Cross the Road", roadHelp: "Tap to hop forward, and use the arrows to dodge the cars. Quick hops in a row multiply your score.",
   left: "Left", right: "Right", forward: "Forward", back: "Back",
+  combo: "Combo", longestCombo: "Longest combo", comboBonus: "Extra score from combos", secondChances: "Second chances",
+  heartEarned: "Second chance!", saved: "Saved! Keep going", heartHelp: "A combo of 10 earns a second chance ♥ that saves you from a crash.",
 };
 export type Strings = typeof en;
 
@@ -36,9 +38,11 @@ const ar: Strings = {
   language: "English", logout: "تسجيل الخروج", deleteAccount: "حذف حسابي",
   deleteWarning: "سيُحذف حسابك وقسائمك نهائيًا.", deleteConfirm: "نعم، احذفه", cancel: "إلغاء",
   games: "الألعاب", play: "العب", playAgain: "العب مرة أخرى", ready: "جاهز؟", score: "النتيجة", best: "أفضل نتيجة",
-  birdGame: "العصفور الصغير", birdHelp: "اضغط ليرفرف العصفور، ومرّ بين الأنابيب.",
-  roadGame: "اعبر الطريق", roadHelp: "اضغط للقفز إلى الأمام، واستخدم الأسهم لتفادي السيارات.",
+  birdGame: "العصفور الصغير", birdHelp: "اضغط ليرفرف العصفور بين الأنابيب. التقط نجومًا متتالية لمضاعفة نتيجتك.",
+  roadGame: "اعبر الطريق", roadHelp: "اضغط للقفز إلى الأمام، واستخدم الأسهم لتفادي السيارات. القفزات السريعة المتتالية تضاعف نتيجتك.",
   left: "يسار", right: "يمين", forward: "إلى الأمام", back: "إلى الخلف",
+  combo: "سلسلة", longestCombo: "أطول سلسلة", comboBonus: "نتيجة إضافية من السلاسل", secondChances: "الفرص الثانية",
+  heartEarned: "فرصة ثانية!", saved: "نجوت! أكمل اللعب", heartHelp: "سلسلة من 10 تمنحك فرصة ثانية ♥ تنقذك من الاصطدام.",
 };
 
 export const strings: Record<Lang, Strings> = { en, ar };

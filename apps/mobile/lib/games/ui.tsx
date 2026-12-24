@@ -4,6 +4,7 @@ import { AppState, Text, View, useWindowDimensions, type ViewStyle } from "react
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useApp } from "../session";
 import { Button, Card, Txt, colors, styles } from "../ui";
+import { multiplier, type Bonus } from "./bonus";
 
 export type GameName = "bird" | "road";
 
@@ -38,14 +39,20 @@ export function useScale(width: number, height: number, reserved: number): numbe
   return Math.max(0.1, Math.min((Math.min(screen.width, 480) - 32) / width, free / height));
 }
 
+const HEART = "#c2304a";
+const COMBO_COLORS = ["#5d6a64", "#0b6b4f", "#2b6cb0", "#6b4fa0", "#b4470f"]; // One for each multiplier.
+
 type Phase = "ready" | "playing" | "over";
 
-export function GameFrame({ name, phase, score, help, onStart, children, controls }: {
-  name: GameName; phase: Phase; score: number; help: string; onStart: () => void; children: ReactNode; controls?: ReactNode;
+export function GameFrame({ name, phase, score, bonus, comboLeft, help, onStart, children, controls }: {
+  name: GameName; phase: Phase; score: number; bonus: Bonus;
+  /** How much of the time to keep the combo is left, from 0 to 1. Leave it out if the combo has no time limit. */
+  comboLeft?: number; help: string; onStart: () => void; children: ReactNode; controls?: ReactNode;
 }) {
   const { t } = useApp();
   const [best, setBest] = useState(0);
   const [locked, setLocked] = useState(false);
+  const times = multiplier(bonus.combo);
 
   useEffect(() => { loadBest(name).then(setBest); }, [name]);
 
@@ -64,16 +71,46 @@ export function GameFrame({ name, phase, score, help, onStart, children, control
   return (
     <View style={[styles.screen, { alignItems: "center", paddingVertical: 12, gap: 12 }]}>
       <View style={[styles.row, { width: "100%", maxWidth: 480, paddingHorizontal: 16 }]}>
-        <Text style={styles.percent} accessibilityLabel={`${t.score} ${score}`}>{score}</Text>
-        <Txt muted>{t.best}: {best}</Txt>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+          <Text style={styles.percent} accessibilityLabel={`${t.score} ${score}`}>{score}</Text>
+          {phase === "playing" && bonus.combo > 0 && (
+            <Text style={{ backgroundColor: COMBO_COLORS[times - 1], color: "#fff", fontWeight: "700", borderRadius: 12, overflow: "hidden", paddingHorizontal: 10, paddingVertical: 3 }}>
+              {t.combo} {bonus.combo}{times > 1 ? ` · ×${times}` : ""}
+            </Text>
+          )}
+        </View>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+          {bonus.hearts > 0 && (
+            <Text style={{ color: HEART, fontSize: 18 }} accessibilityLabel={`${t.secondChances} ${bonus.hearts}`}>{"♥".repeat(bonus.hearts)}</Text>
+          )}
+          <Txt muted>{t.best}: {best}</Txt>
+        </View>
       </View>
       <View>
         {children}
+        {phase === "playing" && (
+          <View style={{ position: "absolute", top: 0, start: 0, end: 0, alignItems: "center", pointerEvents: "none" }}>
+            <View style={{ height: 6, marginTop: 8, alignSelf: "stretch", marginHorizontal: 12 }}>
+              <View style={{ height: 6, borderRadius: 3, width: `${bonus.combo > 0 ? (comboLeft ?? 0) * 100 : 0}%`, backgroundColor: COMBO_COLORS[times - 1] }} />
+            </View>
+            {bonus.notice && (
+              <Text accessibilityLiveRegion="polite" style={{
+                marginTop: 16, backgroundColor: bonus.notice.kind === "multiplier" ? COMBO_COLORS[times - 1] : HEART, color: "#fff",
+                fontSize: 20, fontWeight: "800", borderRadius: 18, overflow: "hidden", paddingHorizontal: 16, paddingVertical: 6,
+              }}>
+                {bonus.notice.kind === "multiplier" ? `${t.combo} ×${times}` : bonus.notice.kind === "heart" ? `♥ ${t.heartEarned}` : `♥ ${t.saved}`}
+              </Text>
+            )}
+          </View>
+        )}
         {phase !== "playing" && (
           <View style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0, justifyContent: "center", padding: 24 }}>
             <Card>
               <Txt title>{phase === "over" ? `${t.score}: ${score}` : t.ready}</Txt>
+              {phase === "over" && bonus.longest > 0 && <Txt>{t.longestCombo}: {bonus.longest}</Txt>}
+              {phase === "over" && bonus.extra > 0 && <Txt>{t.comboBonus}: {bonus.extra}</Txt>}
               <Txt muted>{help}</Txt>
+              {phase === "ready" && <Txt muted>{t.heartHelp}</Txt>}
               <Button label={phase === "over" ? t.playAgain : t.play} busy={locked} onPress={onStart} />
             </Card>
           </View>
@@ -101,12 +138,12 @@ export function TapArea({ label, disabled, onTap, style, children }: {
 }
 
 /** A piece of the game, placed from the top left in every language. */
-export function Piece({ x, y, width, height, color, radius = 0, rotate = 0, children }: {
-  x: number; y: number; width: number; height: number; color?: string; radius?: number; rotate?: number; children?: ReactNode;
+export function Piece({ x, y, width, height, color, radius = 0, rotate = 0, opacity = 1, children }: {
+  x: number; y: number; width: number; height: number; color?: string; radius?: number; rotate?: number; opacity?: number; children?: ReactNode;
 }) {
   return (
     <View style={{
-      position: "absolute", left: 0, top: 0, width, height, backgroundColor: color, borderRadius: radius,
+      position: "absolute", left: 0, top: 0, width, height, backgroundColor: color, borderRadius: radius, opacity,
       transform: [{ translateX: x }, { translateY: y }, { rotate: `${rotate}deg` }],
     }}>
       {children}
