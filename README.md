@@ -28,6 +28,22 @@ People confirm their email and reset their password with a code. Supabase's buil
 2. In Supabase, open Authentication, then Emails. Paste `supabase/templates/confirmation.html` into "Confirm sign up" and `supabase/templates/recovery.html` into "Reset password". The subjects are in `supabase/config.toml`.
 3. Raise the hourly email limit under Authentication, Rate Limits, if you need more than the default.
 
+## Google and phone login
+
+Players can also log in with Google or a Lebanese mobile number. The app shows each button only while that login is switched on in Supabase, under Authentication, Sign In / Providers. New players then enter their birth date once, because coupons need it.
+
+**Google**
+
+1. In the [Google Cloud console](https://console.cloud.google.com/auth/clients), create an OAuth client of type "Web application" with the redirect address `https://<project>.supabase.co/auth/v1/callback`. Publish the app under Audience, or only test users can log in.
+2. In Supabase, turn on Google and paste the client id and secret.
+3. Under Authentication, URL Configuration, add `offersapp://login` to the redirect URLs.
+
+**Phone**
+
+1. Create a [Twilio](https://www.twilio.com) account and a Verify service. Every code costs money, so allow only Lebanon in Twilio's geographic permissions and set up a spending alert.
+2. In Supabase, turn on Phone, choose Twilio Verify, and paste the account SID, auth token and Verify service SID.
+3. To send codes by WhatsApp instead of SMS, connect a WhatsApp Business sender in Twilio and build the app with `EXPO_PUBLIC_PHONE_CODES=whatsapp`.
+
 ## Points
 
 Points from games and video ads share one balance, which players spend on offers.
@@ -51,5 +67,5 @@ Ads need a development or release build of the app. They do not run in Expo Go o
 ## Checks
 
 - `pnpm typecheck`
-- `pnpm test` runs the game and ad reward tests.
+- `pnpm test` runs the game, login input and ad reward tests.
 - `pnpm test:db` runs the database tests in a throwaway database on a local Postgres 16 or newer.
