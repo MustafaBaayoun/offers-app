@@ -23,7 +23,9 @@ export function OfferForm({ t, lang }: { t: Strings; lang: Lang }) {
         </label>
         <label>{t.ends}<input name="ends" type="date" required /></label>
         <label>{t.limit}<input name="limit" type="number" min={1} max={1000000} /></label>
+        <label>{t.pointsPrice}<input name="points" type="number" min={0} max={1000000} defaultValue={0} required /></label>
       </div>
+      <p className="muted">{t.pointsHelp}</p>
       {state?.error && <p className="error" role="alert">{state.error}</p>}
       <div><button disabled={busy}>{t.publish}</button></div>
     </form>

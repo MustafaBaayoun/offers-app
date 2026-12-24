@@ -8,5 +8,7 @@ trap 'dropdb --if-exists --force "$db"' EXIT
 run() { psql -X -q -v ON_ERROR_STOP=1 -d "$db" "$@"; }
 run -f auth_shim.sql
 for migration in ../migrations/*.sql; do run -f "$migration"; done
-run -f coupon_loop.sql
+for test in coupon_loop points; do
+  run -c "begin" -f helpers.sql -f "$test.sql" -c "rollback"
+done
 echo "Database tests passed."
