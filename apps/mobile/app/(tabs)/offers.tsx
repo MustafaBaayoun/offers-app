@@ -12,6 +12,7 @@ import { useList } from "../../lib/useList";
 type Offer = {
   id: string; title_en: string; title_ar: string; percent_off: number; points_price: number; period: Period; ends_at: string;
   businesses: { name: string; city: string } | null;
+  coupons: { id: string }[]; // the player's own, so one at most
 };
 
 export default function Offers() {
@@ -24,7 +25,7 @@ export default function Offers() {
     const now = new Date().toISOString();
     return supabase
       .from("offers")
-      .select("id, title_en, title_ar, percent_off, points_price, period, ends_at, businesses(name, city)")
+      .select("id, title_en, title_ar, percent_off, points_price, period, ends_at, businesses(name, city), coupons(id)")
       .eq("status", "live").lte("starts_at", now).gt("ends_at", now)
       .order("created_at", { ascending: false })
       .limit(100)
@@ -47,7 +48,8 @@ export default function Offers() {
       ListHeaderComponent={failed ? <Txt error>{errorText({}, lang)}</Txt> : points ? <PointsCard points={points} reload={reload} /> : undefined}
       ListEmptyComponent={failed ? undefined : <Txt muted>{t.noOffers}</Txt>}
       renderItem={({ item }) => {
-        const missing = points ? item.points_price - points.balance : 0;
+        const taken = item.coupons.length > 0;
+        const missing = points && !taken ? item.points_price - points.balance : 0;
         return (
           <Card>
             <View style={styles.row}>
@@ -60,7 +62,7 @@ export default function Offers() {
             <Txt muted>{periodLabel[lang][item.period]} · {t.until} {formatDay(item.ends_at)}</Txt>
             {problem?.id === item.id && <Txt error>{problem.text}</Txt>}
             {missing > 0 && <Txt muted>{t.pointsMissing(missing)}</Txt>}
-            <Button label={`${t.claim} · ${item.points_price > 0 ? `${item.points_price} ${t.points}` : t.free}`} busy={busy === item.id} disabled={missing > 0} onPress={() => claim(item)} />
+            <Button label={taken ? t.taken : `${t.claim} · ${item.points_price > 0 ? `${item.points_price} ${t.points}` : t.free}`} busy={busy === item.id} disabled={taken || missing > 0} onPress={() => claim(item)} />
           </Card>
         );
       }}

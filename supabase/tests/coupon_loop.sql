@@ -40,7 +40,7 @@ select pg_temp.expect_error(format('select claim_offer(%L)', :'daily'), 'must_be
 set request.jwt.claim.sub = :admin;
 select pg_temp.expect_error(format('select claim_offer(%L)', :'daily'), 'must_be_18');
 
--- Claim once per period, and never past the limit.
+-- Claim once, and never past the limit.
 set request.jwt.claim.sub = :player;
 select claim_offer(:'daily') as coupon \gset
 select pg_temp.expect_error(format('select claim_offer(%L)', :'daily'), 'already_claimed');
@@ -81,6 +81,15 @@ select pg_temp.expect(
   (select claimed = 1 and redeemed = 1 and sales_usd = 10.04 and discount_usd = 2.51 and sales_lbp = 0
    from offer_stats(:'biz', now() - interval '1 day') where offer_id = :'daily'), 'dashboard totals');
 select pg_temp.expect_error('select delete_my_account()', 'owns_business');
+
+-- A used coupon from an earlier day still counts, and other players can get theirs.
+reset role;
+update coupons set period_key = '2020-01-01', expires_at = now() - interval '1 day' where id = :'coupon';
+set role authenticated;
+set request.jwt.claim.sub = :player;
+select pg_temp.expect_error(format('select claim_offer(%L)', :'daily'), 'already_claimed');
+set request.jwt.claim.sub = :rival;
+select pg_temp.expect(claim_offer(:'daily') is not null, 'another player gets the coupon');
 
 -- An expired code stops working.
 set request.jwt.claim.sub = :player;
