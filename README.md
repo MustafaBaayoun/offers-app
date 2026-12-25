@@ -64,6 +64,18 @@ Without the values below, the app shows Google's test ads, which earn no points.
 
 Ads need a development or release build of the app. They do not run in Expo Go or on the web.
 
+## Business plans
+
+A business needs a monthly plan to put offers live. It chooses one under Plans in the portal and pays you directly. An admin then presses "Confirm payment" at `/admin`, which starts one month. Plans do not renew by themselves.
+
+| Plan | Price | Live offers | Reports |
+| --- | --- | --- | --- |
+| Starter | $7.99 | 2 | Totals |
+| Growth | $13.99 | 10 | Adds weekly sales and best offers |
+| Pro | $19.99 | Unlimited | Adds a spreadsheet download |
+
+Prices and offer limits are in the `business_plans` table. Offers that are already live run to their last day, even if the plan ends first.
+
 ## Checks
 
 - `pnpm typecheck`

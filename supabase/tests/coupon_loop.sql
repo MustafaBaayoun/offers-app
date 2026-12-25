@@ -15,6 +15,7 @@ set role authenticated;
 -- A new business is pending, so its offers are hidden.
 set request.jwt.claim.sub = :owner;
 select create_business('Cedar Cafe', 'Cafe', 'Beirut', '') as biz \gset
+select pg_temp.give_plan(:'biz', 'starter');
 select pg_temp.expect_error($$select create_business('Two', 'Cafe', 'Beirut', '')$$, 'already_has_business');
 select pg_temp.expect_error($$update businesses set status = 'approved'$$, 'permission denied');
 insert into offers (business_id, title_en, percent_off, period, ends_at, status)

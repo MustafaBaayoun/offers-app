@@ -106,7 +106,7 @@ export async function createOffer(_: FormState, form: FormData): Promise<FormSta
   const points_price = Number(form.get("points"));
   if (points_price > 0 && percent_off > 25) return { error: t.pointsHelp };
   const { error } = await (await supabase()).from("offers").insert({
-    business_id: business.id, title_en, title_ar, period, status: "live",
+    business_id: business.id, title_en, title_ar, period, status: form.get("intent") === "draft" ? "draft" : "live",
     percent_off, points_price,
     // Postgres applies Beirut's own clock changes; the offer runs to the end of the chosen day.
     ends_at: `${lastDay} 23:59:59 Asia/Beirut`,
@@ -117,10 +117,38 @@ export async function createOffer(_: FormState, form: FormData): Promise<FormSta
   return null;
 }
 
-export async function setOfferStatus(id: string, status: "live" | "paused") {
+export async function setOfferStatus(id: string, status: "live" | "paused"): Promise<FormState> {
   const { error } = await (await supabase()).from("offers").update({ status }).eq("id", id);
-  if (error) throw new Error(error.message);
+  if (error) return { error: errorText(error, await getLang()) };
   revalidatePath("/offers");
+  return null;
+}
+
+// Saves the phone number too, because we call it to arrange the payment.
+export async function requestPlan(_: FormState, form: FormData): Promise<FormState> {
+  const lang = await getLang();
+  const business = await requireBusiness();
+  const client = await supabase();
+  const saved = await client.from("businesses").update({ phone: text(form, "phone") }).eq("id", business.id);
+  const { error } = saved.error ? saved : await client.rpc("request_plan", {
+    p_business_id: business.id, p_plan: text(form, "plan"),
+  });
+  if (error) return { error: errorText(error, lang) };
+  revalidatePath("/", "layout");
+  return null;
+}
+
+export async function cancelPlanRequest(id: string) {
+  const { error } = await (await supabase()).rpc("cancel_plan_request", { p_id: id });
+  if (error) throw new Error(error.message);
+  revalidatePath("/", "layout");
+}
+
+export async function confirmPlan(id: string): Promise<FormState> {
+  const { error } = await (await supabase()).rpc("confirm_plan", { p_id: id });
+  // Refresh in both cases: a request that changed should show its new plan.
+  revalidatePath("/", "layout");
+  return error ? { error: errorText(error, await getLang()) } : null;
 }
 
 export async function setBusinessStatus(id: string, status: "approved" | "blocked") {

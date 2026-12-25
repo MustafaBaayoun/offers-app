@@ -36,3 +36,14 @@ th { font-size: 13px; color: var(--muted); font-weight: 500; }
 video { width: 100%; max-height: 320px; border-radius: 8px; background: #000; object-fit: cover; }
 .code { text-transform: uppercase; letter-spacing: 0.15em; font-size: 20px; }
 .due { font-size: 36px; font-weight: 700; margin: 0; font-variant-numeric: tabular-nums; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.phone { max-width: 320px; }
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.plans .card { display: flex; flex-direction: column; }
+.plans h2 { margin: 0; }
+.plans ul { margin: 12px 0 20px; padding-inline-start: 20px; }
+.plans button { margin-top: auto; }
+.price { color: var(--muted); margin: 0; }
+.price b { color: var(--ink); font-size: 28px; font-variant-numeric: tabular-nums; }
+.notes { margin-top: 20px; }
+.stats + .muted { margin-top: 16px; }
