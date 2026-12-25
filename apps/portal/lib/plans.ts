@@ -4,6 +4,9 @@ import { supabase } from "./supabase";
 
 export const dayFormat = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Beirut", dateStyle: "medium" });
 
+// The calendar day in Beirut as YYYY-MM-DD, the format of date inputs.
+export const beirutDay = (date: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Beirut" }).format(date);
+
 // Same rule as active_plan in the database: when paid months overlap, the higher plan counts.
 export const activePlan = cache(async (businessId: string): Promise<{ plan: Plan; paidUntil: Date } | null> => {
   const now = new Date();
