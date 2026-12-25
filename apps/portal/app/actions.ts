@@ -1,12 +1,11 @@
 "use server";
 
-import { errorText, periods, type Currency, type Period } from "@offers/shared";
+import { beirutDay, errorText, periods, readOffer, type Currency, type Period } from "@offers/shared";
 import { createClient } from "@supabase/supabase-js";
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getLang, getStrings } from "@/lib/i18n";
-import { beirutDay } from "@/lib/plans";
 import { requireBusiness, supabase } from "@/lib/supabase";
 
 export type FormState = { error?: string } | null;
@@ -97,27 +96,18 @@ export async function createBusiness(_: FormState, form: FormData): Promise<Form
 // Adds an offer, or changes the one with this id. The database checks who may do it.
 export async function saveOffer(businessId: string, id: string | null, backTo: string | null, form: FormData): Promise<FormState> {
   const { lang, t } = await getStrings();
-  const title_en = text(form, "title_en");
-  const title_ar = text(form, "title_ar");
-  if (!title_en && !title_ar) return { error: t.oneTitle };
   const period = text(form, "period") as Period;
-  const lastDay = text(form, "ends");
-  if (!periods.includes(period) || !/^\d{4}-\d{2}-\d{2}$/.test(lastDay)) return { error: errorText({}, lang) };
-  if (lastDay < beirutDay(new Date())) return { error: t.pastDay };
-  const percent_off = Number(form.get("percent"));
-  const points_price = Number(form.get("points"));
-  if (points_price > 0 && percent_off > 25) return { error: t.pointsHelp };
-  const values = {
-    title_en, title_ar, period, percent_off, points_price,
-    // Postgres applies Beirut's own clock changes; the offer runs to the end of the chosen day.
-    ends_at: `${lastDay} 23:59:59 Asia/Beirut`,
-    max_claims: text(form, "limit") ? Number(form.get("limit")) : null,
-  };
+  if (!periods.includes(period)) return { error: errorText({}, lang) };
+  const offer = readOffer({
+    title_en: text(form, "title_en"), title_ar: text(form, "title_ar"), percent: text(form, "percent"),
+    points: text(form, "points"), limit: text(form, "limit"), lastDay: text(form, "ends"), period,
+  }, beirutDay(new Date()));
+  if ("error" in offer) return { error: t[offer.error] };
   const offers = (await supabase()).from("offers");
   // Asking for the saved row turns an edit that changed nothing into an error.
   const { error } = id
-    ? await offers.update(values).eq("id", id).select("id").single()
-    : await offers.insert({ ...values, business_id: businessId, status: form.get("intent") === "draft" ? "draft" : "live" });
+    ? await offers.update(offer.values).eq("id", id).select("id").single()
+    : await offers.insert({ ...offer.values, business_id: businessId, status: form.get("intent") === "draft" ? "draft" : "live" });
   if (error) return { error: errorText(error, lang) };
   if (backTo?.startsWith("/") && !backTo.startsWith("//")) goTo(backTo);
   revalidatePath("/", "layout");

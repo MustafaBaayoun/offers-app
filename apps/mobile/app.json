@@ -2,7 +2,7 @@
   "expo": {
     "name": "Offers",
     "slug": "offers-app",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -19,7 +19,7 @@
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.offersapp.player",
-      "versionCode": 6
+      "versionCode": 8
     },
     "web": {
       "favicon": "./assets/favicon.png",
@@ -28,7 +28,12 @@
     "scheme": "offersapp",
     "plugins": [
       "expo-router",
-      "expo-localization"
+      "expo-localization",
+      ["expo-camera", {
+        "cameraPermission": "The camera scans the coupon codes that customers show you.",
+        "microphonePermission": false,
+        "recordAudioAndroid": false
+      }]
     ]
   }
 }

@@ -1,7 +1,7 @@
 import { useFocusEffect } from "expo-router";
 import { useCallback, useRef, useState } from "react";
 
-type Result<T> = PromiseLike<{ data: T[] | null; error: { message: string } | null }>;
+type Result<T> = PromiseLike<{ data: T[] | null; error: { message?: string } | null }>;
 
 /** Loads a list each time the screen is shown, and again on pull to refresh. */
 export function useList<T>(load: () => Result<T>) {

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { isRealDate, latinDigits, lebaneseMobile } from "./input.ts";
+import { latinDigits, lebaneseMobile, readBill } from "./input.ts";
 
 test("Lebanese mobile numbers work however they are typed", () => {
   for (const typed of ["03 123 456", "3123456", "+961 3 123 456", "00961 3 123456", "+961 03 123 456", "٠٣١٢٣٤٥٦"]) {
@@ -20,8 +20,14 @@ test("Arabic digits become Latin ones", () => {
   assert.equal(latinDigits("٠١٢٣٤٥٦٧٨٩ ۰۱۲۳۴۵۶۷۸۹"), "0123456789 0123456789");
 });
 
-test("only real dates pass", () => {
-  assert.equal(isRealDate("1995-04-30"), true);
-  assert.equal(isRealDate("1995-02-30"), false);
-  assert.equal(isRealDate("30-04-1995"), false);
+test("bill totals work with Arabic digits and separators", () => {
+  const usd: [string, number | null][] = [
+    ["40", 40], ["12.5", 12.5], ["12,50", 12.5], ["1,234", 1234], ["1,234.50", 1234.5], ["١٢٫٥", 12.5], ["١٬٢٣٤", 1234],
+    ["", null], ["0", null], ["-5", null], ["1,2345", null], ["1.234", null], ["12.5.0", null], ["1e3", null],
+  ];
+  for (const [typed, amount] of usd) assert.equal(readBill(typed, "USD"), amount, typed);
+  const lbp: [string, number | null][] = [
+    ["1500000", 1500000], ["1,500,000", 1500000], ["1.500.000", 1500000], ["١٬٥٠٠٬٠٠٠", 1500000], ["12.5", null], ["15,00", null],
+  ];
+  for (const [typed, amount] of lbp) assert.equal(readBill(typed, "LBP"), amount, typed);
 });

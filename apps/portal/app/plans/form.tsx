@@ -1,9 +1,8 @@
 "use client";
 
-import { money, type Lang } from "@offers/shared";
+import { money, planName, type Lang, type Plan } from "@offers/shared";
 import { useActionState } from "react";
 import type { Strings } from "@/lib/i18n";
-import { planName, type Plan } from "@/lib/plan-names";
 import { requestPlan } from "../actions";
 
 export type PlanRow = { plan: Plan; price_usd: number; live_offers: number | null };

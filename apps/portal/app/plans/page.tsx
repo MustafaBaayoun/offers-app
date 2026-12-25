@@ -1,5 +1,5 @@
+import { planName, type Plan } from "@offers/shared";
 import { getStrings } from "@/lib/i18n";
-import { planName, type Plan } from "@/lib/plan-names";
 import { activePlan, dayFormat } from "@/lib/plans";
 import { requireBusiness, supabase } from "@/lib/supabase";
 import { cancelPlanRequest } from "../actions";
