@@ -7,7 +7,7 @@ import { useApp } from "../session";
 import { Button, Card, Txt, colors, styles } from "../ui";
 import { level, multiplierText, type Bonus } from "./bonus";
 
-export type GameName = "bird" | "road";
+export type GameName = "bird" | "road" | "tower";
 
 export async function loadBest(game: GameName): Promise<number> {
   const best = await AsyncStorage.getItem(`best-score:${game}`);

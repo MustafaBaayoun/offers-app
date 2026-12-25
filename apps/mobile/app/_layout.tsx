@@ -21,6 +21,7 @@ function Screens() {
           <Stack.Screen name="points" options={{ title: t.pointsHistory }} />
           <Stack.Screen name="game/bird" />
           <Stack.Screen name="game/road" />
+          <Stack.Screen name="game/tower" />
         </Stack.Protected>
         <Stack.Protected guard={!!session && needsProfile}>
           <Stack.Screen name="profile" options={{ headerShown: false }} />

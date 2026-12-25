@@ -10,15 +10,16 @@ export default function Games() {
   const { t } = useApp();
   const router = useRouter();
   const { points } = usePoints();
-  const [best, setBest] = useState<Record<GameName, number>>({ bird: 0, road: 0 });
+  const [best, setBest] = useState<Record<GameName, number>>({ bird: 0, road: 0, tower: 0 });
 
   useFocusEffect(useCallback(() => {
-    Promise.all([loadBest("bird"), loadBest("road")]).then(([bird, road]) => setBest({ bird, road }));
+    Promise.all([loadBest("bird"), loadBest("road"), loadBest("tower")]).then(([bird, road, tower]) => setBest({ bird, road, tower }));
   }, []));
 
   const games = [
     { name: "bird", href: "/game/bird", title: t.birdGame, help: t.birdHelp },
     { name: "road", href: "/game/road", title: t.roadGame, help: t.roadHelp },
+    { name: "tower", href: "/game/tower", title: t.towerGame, help: t.towerHelp },
   ] as const;
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>

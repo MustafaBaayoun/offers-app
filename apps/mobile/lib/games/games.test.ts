@@ -3,6 +3,7 @@ import { test } from "node:test";
 import { BIRD, FIELD, PIPE, flap, startBird, stepBird, type BirdGame } from "./bird.ts";
 import { NO_BONUS, addCombo, award, crash, multiplierText } from "./bonus.ts";
 import { COLUMNS, carPositions, move, startRoad, stepRoad, type RoadGame } from "./road.ts";
+import { FIELD as TOWER_FIELD, START_WIDTH, drop, startTower, stepTower, topFloor, type TowerGame } from "./tower.ts";
 
 function seeded(seed: number) {
   return () => {
@@ -173,4 +174,84 @@ test("a saved chicken survives the car that hit it", () => {
   assert.equal(game.bonus.hearts, 0);
   while (game.bonus.safe > 0) game = stepRoad(game, DT);
   assert.equal(game.over, false);
+});
+
+// Waits until the block is about to be the given distance to the right of the top floor, and drops it there.
+function dropAt(game: TowerGame, offset: number): TowerGame {
+  const ready = { ...game, block: { ...game.block, x: topFloor(game).x + offset, age: 1 } };
+  return drop(ready);
+}
+
+test("an uneven drop cuts the block and ends the combo", () => {
+  let game = dropAt(startTower(), 0);
+  assert.equal(game.bonus.combo, 1);
+  game = dropAt(game, 30);
+  assert.deepEqual(topFloor(game), { x: 130, width: START_WIDTH - 30, perfect: false });
+  assert.deepEqual([game.scraps[0].x, game.scraps[0].width], [260, 30]);
+  assert.equal(game.bonus.combo, 0);
+  assert.equal(game.score, 20);
+  game = dropAt(game, -30);
+  assert.deepEqual(topFloor(game), { x: 130, width: START_WIDTH - 60, perfect: false });
+  assert.deepEqual([game.scraps[1].x, game.scraps[1].width], [100, 30]);
+});
+
+test("perfect drops keep the tower's width, then widen it, up to the start width", () => {
+  let game = dropAt(startTower(), 40);
+  const widths = [];
+  for (let i = 0; i < 10; i++) widths.push(topFloor(game = dropAt(game, 5)).width);
+  assert.deepEqual(widths, [120, 120, 128, 136, 144, 152, 160, 160, 160, 160]);
+  assert.equal(game.bonus.hearts, 1);
+  assert.equal(game.floors.every((f) => f.x >= 0 && f.x + f.width <= TOWER_FIELD.width), true);
+});
+
+test("missing the tower ends the round, unless a second chance saves it", () => {
+  assert.ok(dropAt(startTower(), START_WIDTH).over);
+  const game = dropAt({ ...startTower(), bonus: { ...NO_BONUS, combo: 9, hearts: 1 } }, -START_WIDTH);
+  assert.equal(game.over, false);
+  assert.equal(game.floors.length, 1);
+  assert.deepEqual([game.bonus.hearts, game.bonus.combo, game.score], [0, 0, 0]);
+});
+
+test("a double tap drops only one block", () => {
+  const game = dropAt(startTower(), 0);
+  assert.equal(drop(game), game);
+});
+
+// Plays with a random timing error of up to `late` seconds either way.
+function playTower(seed: number, late: number, limit: number): { game: TowerGame; seconds: number } {
+  const random = seeded(seed);
+  let game = startTower();
+  let seconds = 0;
+  while (!game.over && seconds < limit) {
+    const error = (random() * 2 - 1) * late;
+    let last = game;
+    // Follows the block until it is over the tower, then drops it early or late.
+    let wait: number | null = null;
+    while (wait === null || wait > 0) {
+      last = game;
+      game = stepTower(game, DT);
+      seconds += DT;
+      const { x } = topFloor(game);
+      if (wait !== null) wait -= DT;
+      else {
+        const speed = Math.abs(game.block.x - last.block.x) / DT;
+        const ahead = (x - game.block.x) * game.block.direction;
+        if (ahead >= 0 && ahead <= speed * late) wait = ahead / speed + error;
+      }
+    }
+    game = drop(game);
+  }
+  return { game, seconds };
+}
+
+test("steady players keep building, and sloppy ones end after a fair round", () => {
+  for (let seed = 1; seed <= 20; seed++) {
+    const steady = playTower(seed, 0.02, 120).game;
+    assert.equal(steady.over, false, `seed ${seed}`);
+    assert.ok(steady.floors.length > 50);
+    const sloppy = playTower(seed, 0.12, 600);
+    assert.ok(sloppy.game.over, `seed ${seed}`);
+  }
+  const rounds = Array.from({ length: 50 }, (_, i) => playTower(i + 1, 0.12, 600).seconds).sort((a, b) => a - b);
+  assert.ok(rounds[25] >= 20, `the middle round lasts ${rounds[25]} seconds`);
 });
