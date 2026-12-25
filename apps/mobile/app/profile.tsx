@@ -1,8 +1,8 @@
-import { errorText } from "@offers/shared";
+import { errorText, isRealDate } from "@offers/shared";
 import { useState } from "react";
 import { KeyboardAvoidingView, Platform, ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { isRealDate, latinDigits } from "../lib/input";
+import { latinDigits } from "../lib/input";
 import { useApp } from "../lib/session";
 import { supabase } from "../lib/supabase";
 import { Button, Card, Field, Txt, styles } from "../lib/ui";

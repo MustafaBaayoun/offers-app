@@ -1,4 +1,4 @@
-import { offerTitle } from "@offers/shared";
+import { offerState, offerTitle } from "@offers/shared";
 import Link from "next/link";
 import { getStrings } from "@/lib/i18n";
 import { dayFormat } from "@/lib/plans";
@@ -29,10 +29,9 @@ export async function OfferList({ businessId }: { businessId: string }) {
         </thead>
         <tbody>
           {offers.data!.map((offer) => {
-            const ended = new Date(offer.ends_at) <= now;
             const live = offer.status === "live";
             const used = taken.get(offer.id) ?? 0;
-            const full = offer.max_claims !== null && used >= offer.max_claims;
+            const state = offerState(offer as Parameters<typeof offerState>[0], used, now);
             return (
               <tr key={offer.id}>
                 <td>{offerTitle(offer, lang)}{offer.added_by_admin && <small>{t.addedByUs}</small>}</td>
@@ -40,10 +39,10 @@ export async function OfferList({ businessId }: { businessId: string }) {
                 <td>{offer.points_price || t.free}</td>
                 <td><bdi>{used} / {offer.max_claims ?? "∞"}</bdi></td>
                 <td><bdi>{dayFormat.format(new Date(offer.ends_at))}</bdi></td>
-                <td>{ended ? t.ended : live && full ? t.usedUp : t[offer.status as "live" | "paused" | "draft"]}</td>
+                <td>{t[state]}</td>
                 <td><Link href={`/offers/${offer.id}`}>{t.edit}</Link></td>
                 <td>
-                  {!ended && (
+                  {state !== "ended" && (
                     <StatusButton id={offer.id} next={live ? "paused" : "live"}
                       label={live ? t.pause : offer.status === "draft" ? t.publish : t.resume} />
                   )}

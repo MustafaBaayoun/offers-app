@@ -9,13 +9,13 @@ export default function RootLayout() {
 }
 
 function Screens() {
-  const { session, ready, needsProfile, lang, t } = useApp();
+  const { session, ready, needsProfile, mode, lang, t } = useApp();
   if (!ready) return null;
   return (
     <View style={{ flex: 1, direction: lang === "ar" ? "rtl" : "ltr" }}>
       <StatusBar style="dark" />
       <Stack screenOptions={{ headerTintColor: colors.brand, headerBackButtonDisplayMode: "minimal" }}>
-        <Stack.Protected guard={!!session && !needsProfile}>
+        <Stack.Protected guard={mode === "player" && !!session && !needsProfile}>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="coupon/[id]" options={{ title: t.coupons }} />
           <Stack.Screen name="points" options={{ title: t.pointsHistory }} />
@@ -26,11 +26,17 @@ function Screens() {
           <Stack.Screen name="game/tiles" />
           <Stack.Screen name="game/jars" />
         </Stack.Protected>
-        <Stack.Protected guard={!!session && needsProfile}>
+        <Stack.Protected guard={mode === "business" && !!session}>
+          <Stack.Screen name="business" options={{ headerShown: false }} />
+        </Stack.Protected>
+        <Stack.Protected guard={mode === "player" && !!session && needsProfile}>
           <Stack.Screen name="profile" options={{ headerShown: false }} />
         </Stack.Protected>
-        <Stack.Protected guard={!session}>
+        <Stack.Protected guard={!!mode && !session}>
           <Stack.Screen name="login" options={{ headerShown: false }} />
+        </Stack.Protected>
+        <Stack.Protected guard={!mode}>
+          <Stack.Screen name="choose" options={{ headerShown: false }} />
         </Stack.Protected>
       </Stack>
     </View>

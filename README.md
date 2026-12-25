@@ -1,10 +1,10 @@
 # Offers
 
-A player app and a business portal for coupons at partner shops.
+A phone app for players and businesses, and a web portal for businesses and admins, for coupons at partner shops.
 
-- `apps/mobile`: player app (React Native, Expo)
+- `apps/mobile`: phone app with a player and a business layout (React Native, Expo)
 - `apps/portal`: business and admin portal (Next.js)
-- `packages/shared`: labels, error messages and money formatting used by both
+- `packages/shared`: labels, error messages, money formatting and the business rules used by both
 - `supabase/migrations`: database tables, access rules and functions
 
 ## Set up
@@ -70,6 +70,14 @@ A business sets each offer's discount, last day and number of uses (the total ac
 
 Admins can do the same for any business: open `/admin` and press "Offers" next to it. Offers added by an admin need no plan and do not count towards the plan's live offers.
 
+## Player and business layouts
+
+The phone app asks once whether to show the player or the business layout. People can switch at any time under Account, and one login works for both. The phone remembers the choice. It only changes what the app shows: the database still decides who can manage which business.
+
+The business layout does what the portal does for a business: its details, offers, coupon redemption (with the camera or by typing the code), sales reports and plans. Admin work stays in the portal.
+
+Before releasing in the app stores, check the plans page against their payment rules. [Google Play](https://support.google.com/googleplay/android-developer/answer/10281818) requires its own billing for some subscriptions, and here businesses pay you directly.
+
 ## Business plans
 
 A business needs a monthly plan to put offers live. It chooses one under Plans in the portal and pays you directly. An admin then presses "Confirm payment" at `/admin`, which starts one month. Plans do not renew by themselves.
@@ -85,5 +93,5 @@ Prices and offer limits are in the `business_plans` table. Offers that are alrea
 ## Checks
 
 - `pnpm typecheck`
-- `pnpm test` runs the game, login input and ad reward tests.
+- `pnpm test` runs the game, input, business rule and ad reward tests.
 - `pnpm test:db` runs the database tests in a throwaway database on a local Postgres 16 or newer.

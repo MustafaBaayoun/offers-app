@@ -1,9 +1,9 @@
-import { errorText } from "@offers/shared";
+import { errorText, isRealDate } from "@offers/shared";
 import { useEffect, useState } from "react";
 import { KeyboardAvoidingView, Platform, ScrollView, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { GoogleLogo } from "../lib/GoogleLogo";
-import { isRealDate, latinDigits, lebaneseMobile } from "../lib/input";
+import { latinDigits, lebaneseMobile } from "../lib/input";
 import { useApp } from "../lib/session";
 import { loginMethods, resetPassword, sendPhoneCode, signInWithGoogle, supabase, type LoginMethods } from "../lib/supabase";
 import { Button, Card, Field, Txt, styles } from "../lib/ui";
@@ -11,7 +11,8 @@ import { Button, Card, Field, Txt, styles } from "../lib/ui";
 type Step = "login" | "signup" | "confirm" | "forgot" | "reset" | "phone" | "phoneCode";
 
 export default function Login() {
-  const { lang, t, setLang } = useApp();
+  const { lang, t, setLang, mode, setMode } = useApp();
+  const isPlayer = mode === "player";
   const [step, setStep] = useState<Step>("login");
   const [name, setName] = useState("");
   const [address, setAddress] = useState("");
@@ -57,7 +58,7 @@ export default function Login() {
   const logIn = async () => (await supabase.auth.signInWithPassword({ email, password })).error;
 
   const submit = async () => {
-    if (step === "signup" && !isRealDate(birthday)) return setError(t.badDate);
+    if (step === "signup" && isPlayer && !isRealDate(birthday)) return setError(t.badDate);
     if ((step === "signup" || step === "reset") && password.length < 8) return setError(errorText({ code: "weak_password" }, lang));
 
     if (step === "login") await run(logIn);
@@ -65,7 +66,7 @@ export default function Login() {
       let signedIn = false;
       const worked = await run(async () => {
         const { data, error: failure } = await supabase.auth.signUp({
-          email, password, options: { data: { display_name: name.trim(), birth_date: birthday } },
+          email, password, options: isPlayer ? { data: { display_name: name.trim(), birth_date: birthday } } : undefined,
         });
         signedIn = !!data.session;
         return failure;
@@ -98,9 +99,9 @@ export default function Login() {
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <Text style={[styles.percent, { marginTop: 32 }]}>{t.appName}</Text>
-          <Txt muted>{t.tagline}</Txt>
+          <Txt muted>{isPlayer ? t.tagline : t.businessTagline}</Txt>
           <Card>
-            {step === "signup" && <Field label={t.name} value={name} onChangeText={setName} autoComplete="name" maxLength={80} />}
+            {step === "signup" && isPlayer && <Field label={t.name} value={name} onChangeText={setName} autoComplete="name" maxLength={80} />}
             {byCode ? (
               <>
                 <Txt>{byPhone ? `${t.checkPhone} \u2066${phone}\u2069` : `${t.checkEmail} ${email}`}</Txt>
@@ -120,7 +121,7 @@ export default function Login() {
               <Field label={step === "reset" ? t.newPassword : t.password} value={password} onChangeText={setPassword} secureTextEntry
                 autoComplete={step === "login" ? "current-password" : "new-password"} />
             )}
-            {step === "signup" && (
+            {step === "signup" && isPlayer && (
               <>
                 <Field label={t.birthDate} value={birthDate} onChangeText={setBirthDate} placeholder="1995-04-30"
                   keyboardType="numbers-and-punctuation" maxLength={10} />
@@ -145,6 +146,7 @@ export default function Login() {
               {methods.phone && <Button kind="outline" label={t.usePhone} busy={busy} onPress={() => show("phone")} />}
             </Card>
           )}
+          <Button kind="plain" label={isPlayer ? t.toBusiness : t.toPlayer} onPress={() => setMode(isPlayer ? "business" : "player")} />
           <Button kind="plain" label={t.language} onPress={() => setLang(lang === "ar" ? "en" : "ar")} />
         </ScrollView>
       </KeyboardAvoidingView>

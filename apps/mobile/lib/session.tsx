@@ -1,18 +1,26 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import type { Lang } from "@offers/shared";
+import { businessStrings, type BusinessStrings, type Lang } from "@offers/shared";
 import type { Session } from "@supabase/supabase-js";
 import { getLocales } from "expo-localization";
 import { createContext, use, useEffect, useState, type ReactNode } from "react";
 import { strings, type Strings } from "./strings";
 import { supabase } from "./supabase";
 
-type App = { session: Session | null; ready: boolean; needsProfile: boolean; profileSaved: () => void; lang: Lang; t: Strings; setLang: (lang: Lang) => void };
+/** Which layout this phone shows. It is null until someone chooses. */
+export type Mode = "player" | "business";
+
+type App = {
+  session: Session | null; ready: boolean; needsProfile: boolean; profileSaved: () => void;
+  mode: Mode | null; setMode: (mode: Mode) => void;
+  lang: Lang; t: Strings; b: BusinessStrings; setLang: (lang: Lang) => void;
+};
 const AppContext = createContext<App | null>(null);
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [needsProfile, setNeedsProfile] = useState(false);
   const [ready, setReady] = useState(false);
+  const [mode, setModeState] = useState<Mode | null>(null);
   const [lang, setLangState] = useState<Lang>(getLocales()[0]?.languageCode === "ar" ? "ar" : "en");
 
   useEffect(() => {
@@ -20,6 +28,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       supabase.auth.getSession().then(({ data }) => setSession(data.session)),
       AsyncStorage.getItem("lang").then((saved) => {
         if (saved === "ar" || saved === "en") setLangState(saved);
+      }),
+      AsyncStorage.getItem("mode").then((saved) => {
+        if (saved === "player" || saved === "business") setModeState(saved);
       }),
     ]).finally(() => setReady(true));
     const { data } = supabase.auth.onAuthStateChange((_event, next) => setSession(next));
@@ -43,9 +54,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
     AsyncStorage.setItem("lang", next);
   };
 
+  const setMode = (next: Mode) => {
+    setModeState(next);
+    AsyncStorage.setItem("mode", next);
+  };
+
   const profileSaved = () => setNeedsProfile(false);
   return (
-    <AppContext value={{ session, ready, needsProfile, profileSaved, lang, t: strings[lang], setLang }}>{children}</AppContext>
+    <AppContext value={{ session, ready, needsProfile, profileSaved, mode, setMode, lang, t: strings[lang], b: businessStrings[lang], setLang }}>
+      {children}
+    </AppContext>
   );
 }
 

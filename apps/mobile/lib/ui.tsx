@@ -40,6 +40,24 @@ export function Txt({ children, muted, error, title }: {
   );
 }
 
+/** A few options of which one is chosen. */
+export function Choice<T extends string>({ label, options, value, onChange }: {
+  label: string; options: { value: T; label: string }[]; value: T; onChange: (value: T) => void;
+}) {
+  return (
+    <View accessibilityRole="radiogroup" accessibilityLabel={label} style={{ gap: 6 }}>
+      <Txt muted>{label}</Txt>
+      {options.map((option) => (
+        <Pressable key={option.value} accessibilityRole="radio" accessibilityState={{ checked: option.value === value }} aria-checked={option.value === value}
+          onPress={() => onChange(option.value)} style={[styles.option, option.value === value && styles.chosen]}>
+          <View style={[styles.dot, option.value === value && styles.dotChosen]} />
+          <View style={{ flex: 1 }}><Txt>{option.label}</Txt></View>
+        </Pressable>
+      ))}
+    </View>
+  );
+}
+
 export function Card({ children }: { children: ReactNode }) {
   return <View style={styles.card}>{children}</View>;
 }
@@ -61,5 +79,9 @@ export const styles = StyleSheet.create({
   disabled: { backgroundColor: "#dce9e3" },
   outline: { borderColor: "#a9b5af", borderWidth: 1 },
   buttonText: { fontSize: 16, fontWeight: "600" },
+  option: { minHeight: 48, flexDirection: "row", gap: 10, alignItems: "center", borderColor: "#a9b5af", borderWidth: 1, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8 },
+  chosen: { borderColor: colors.brand, backgroundColor: "#e8f3ee" },
+  dot: { width: 18, height: 18, borderRadius: 9, borderWidth: 2, borderColor: "#a9b5af" },
+  dotChosen: { borderColor: colors.brand, borderWidth: 6 },
   input: { backgroundColor: colors.paper, borderColor: "#a9b5af", borderWidth: 1, borderRadius: 10, padding: 12, fontSize: 16, color: colors.ink },
 });

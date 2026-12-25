@@ -1,13 +1,8 @@
-import { money, offerTitle } from "@offers/shared";
+import { bestFirst, money, offerTitle, type OfferStats } from "@offers/shared";
 import Link from "next/link";
 import { getStrings } from "@/lib/i18n";
 import { activePlan } from "@/lib/plans";
 import { requireBusiness, supabase } from "@/lib/supabase";
-
-type Row = {
-  offer_id: string; claimed: number; redeemed: number;
-  sales_usd: number; discount_usd: number; sales_lbp: number; discount_lbp: number;
-};
 
 type Week = { week: string; redeemed: number; sales_usd: number; sales_lbp: number };
 
@@ -26,9 +21,9 @@ export default async function Dashboard() {
   ]);
   const error = stats.error ?? offers.error ?? weekly?.error;
   if (error) throw new Error(error.message);
-  const rows = (stats.data as Row[]).sort((a, b) => b.redeemed - a.redeemed || b.claimed - a.claimed);
+  const rows = bestFirst(stats.data as OfferStats[]);
   const titles = new Map(offers.data!.map((o) => [o.id, offerTitle(o, lang)]));
-  const sum = (key: Exclude<keyof Row, "offer_id">) => rows.reduce((total, row) => total + Number(row[key]), 0);
+  const sum = (key: Exclude<keyof OfferStats, "offer_id">) => rows.reduce((total, row) => total + Number(row[key]), 0);
   const both = (usd: number, lbp: number) => (
     <>
       <bdi>{money(usd, "USD", lang)}</bdi>

@@ -1,5 +1,5 @@
+import { beirutDay } from "@offers/shared";
 import { getStrings } from "@/lib/i18n";
-import { beirutDay } from "@/lib/plans";
 import { requireBusiness } from "@/lib/supabase";
 import { OfferForm } from "./form";
 import { OfferList } from "./list";

@@ -1,9 +1,8 @@
-import { money } from "@offers/shared";
+import { money, planName, type Business, type Plan } from "@offers/shared";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getStrings } from "@/lib/i18n";
-import { supabase, type Business } from "@/lib/supabase";
-import { planName, type Plan } from "@/lib/plan-names";
+import { supabase } from "@/lib/supabase";
 import { dayFormat } from "@/lib/plans";
 import { cancelPlanRequest, setBusinessStatus } from "../actions";
 import { ConfirmButton } from "./confirm";

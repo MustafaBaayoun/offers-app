@@ -1,6 +1,6 @@
+import { beirutDay } from "@offers/shared";
 import { notFound } from "next/navigation";
 import { getStrings } from "@/lib/i18n";
-import { beirutDay } from "@/lib/plans";
 import { currentBusiness, supabase } from "@/lib/supabase";
 import { OfferForm } from "../form";
 

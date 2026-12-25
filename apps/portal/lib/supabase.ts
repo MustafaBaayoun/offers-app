@@ -1,3 +1,4 @@
+import type { Business } from "@offers/shared";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
@@ -18,15 +19,6 @@ export const supabase = cache(async () => {
     },
   });
 });
-
-export type Business = {
-  id: string;
-  name: string;
-  category: string;
-  city: string;
-  phone: string;
-  status: "pending" | "approved" | "blocked";
-};
 
 export const currentUser = cache(async () => {
   const { data } = await (await supabase()).auth.getUser();
