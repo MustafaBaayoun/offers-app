@@ -10,7 +10,8 @@ import { Card, Txt, colors, styles } from "../../lib/ui";
 type State = { kind: "loading" } | { kind: "code"; code: string; until: number } | { kind: "used" } | { kind: "error"; text: string };
 
 export default function CouponScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  // "spent" is set only right after the player gets the coupon.
+  const { id, spent } = useLocalSearchParams<{ id: string; spent?: string }>();
   const { lang, t } = useApp();
   const [state, setState] = useState<State>({ kind: "loading" });
   const [now, setNow] = useState(() => Date.now());
@@ -47,6 +48,7 @@ export default function CouponScreen() {
   const left = state.kind === "code" ? Math.max(0, Math.ceil((state.until - now) / 1000)) : 0;
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+      {Number(spent) > 0 && <Txt>{t.pointsSpent(Number(spent))}</Txt>}
       <Card>
         {state.kind === "loading" && <ActivityIndicator />}
         {state.kind === "error" && <Txt error>{state.text}</Txt>}

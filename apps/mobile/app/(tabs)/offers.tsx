@@ -12,6 +12,7 @@ import { useList } from "../../lib/useList";
 type Offer = {
   id: string; title_en: string; title_ar: string; percent_off: number; points_price: number; period: Period; ends_at: string;
   businesses: { name: string; city: string } | null;
+  coupons: { id: string }[]; // the player's own, so one at most
 };
 
 export default function Offers() {
@@ -24,20 +25,20 @@ export default function Offers() {
     const now = new Date().toISOString();
     return supabase
       .from("offers")
-      .select("id, title_en, title_ar, percent_off, points_price, period, ends_at, businesses(name, city)")
+      .select("id, title_en, title_ar, percent_off, points_price, period, ends_at, businesses(name, city), coupons(id)")
       .eq("status", "live").lte("starts_at", now).gt("ends_at", now)
       .order("created_at", { ascending: false })
       .limit(100)
       .overrideTypes<Offer[], { merge: false }>();
   });
 
-  const claim = async (id: string) => {
+  const claim = async ({ id, points_price }: Offer) => {
     setBusy(id);
     setProblem(null);
     const { data, error } = await supabase.rpc("claim_offer", { p_offer_id: id });
     setBusy(null);
     if (error) setProblem({ id, text: errorText(error, lang) });
-    else router.push({ pathname: "/coupon/[id]", params: { id: data as string } });
+    else router.push({ pathname: "/coupon/[id]", params: { id: data as string, spent: points_price } });
   };
 
   if (!items && !failed) return <ActivityIndicator style={styles.screen} />;
@@ -46,20 +47,25 @@ export default function Offers() {
       data={items ?? []} keyExtractor={(offer) => offer.id} refreshing={refreshing} onRefresh={() => { refresh(); reload(); }}
       ListHeaderComponent={failed ? <Txt error>{errorText({}, lang)}</Txt> : points ? <PointsCard points={points} reload={reload} /> : undefined}
       ListEmptyComponent={failed ? undefined : <Txt muted>{t.noOffers}</Txt>}
-      renderItem={({ item }) => (
-        <Card>
-          <View style={styles.row}>
-            <View style={{ flex: 1, gap: 2 }}>
-              <Txt title>{offerTitle(item, lang)}</Txt>
-              <Txt muted>{item.businesses?.name}, {item.businesses?.city}</Txt>
+      renderItem={({ item }) => {
+        const taken = item.coupons.length > 0;
+        const missing = points && !taken ? item.points_price - points.balance : 0;
+        return (
+          <Card>
+            <View style={styles.row}>
+              <View style={{ flex: 1, gap: 2 }}>
+                <Txt title>{offerTitle(item, lang)}</Txt>
+                <Txt muted>{item.businesses?.name}, {item.businesses?.city}</Txt>
+              </View>
+              <Text style={styles.percent}>{item.percent_off}%</Text>
             </View>
-            <Text style={styles.percent}>{item.percent_off}%</Text>
-          </View>
-          <Txt muted>{periodLabel[lang][item.period]} · {t.until} {formatDay(item.ends_at)}</Txt>
-          {problem?.id === item.id && <Txt error>{problem.text}</Txt>}
-          <Button label={item.points_price > 0 ? `${t.claim} · ${item.points_price} ${t.points}` : t.claim} busy={busy === item.id} onPress={() => claim(item.id)} />
-        </Card>
-      )}
+            <Txt muted>{periodLabel[lang][item.period]} · {t.until} {formatDay(item.ends_at)}</Txt>
+            {problem?.id === item.id && <Txt error>{problem.text}</Txt>}
+            {missing > 0 && <Txt muted>{t.pointsMissing(missing)}</Txt>}
+            <Button label={taken ? t.taken : `${t.claim} · ${item.points_price > 0 ? `${item.points_price} ${t.points}` : t.free}`} busy={busy === item.id} disabled={taken || missing > 0} onPress={() => claim(item)} />
+          </Card>
+        );
+      }}
     />
   );
 }

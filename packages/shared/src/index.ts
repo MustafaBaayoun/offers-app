@@ -6,8 +6,8 @@ export type BusinessStatus = "pending" | "approved" | "blocked";
 export const periods: Period[] = ["daily", "weekly", "monthly", "seasonal"];
 
 export const periodLabel: Record<Lang, Record<Period, string>> = {
-  en: { daily: "Daily", weekly: "Weekly", monthly: "Monthly", seasonal: "Seasonal" },
-  ar: { daily: "يومي", weekly: "أسبوعي", monthly: "شهري", seasonal: "موسمي" },
+  en: { daily: "Daily: use it the same day", weekly: "Weekly: use it the same week", monthly: "Monthly: use it the same month", seasonal: "Seasonal: use it before the offer ends" },
+  ar: { daily: "يومي: يُستعمل في اليوم نفسه", weekly: "أسبوعي: يُستعمل في الأسبوع نفسه", monthly: "شهري: يُستعمل في الشهر نفسه", seasonal: "موسمي: يُستعمل قبل انتهاء العرض" },
 };
 
 // Keys are the messages raised by the database functions.
@@ -16,7 +16,7 @@ const errors = {
   offer_unavailable: ["This offer is no longer available.", "هذا العرض لم يعد متاحًا."],
   offer_sold_out: ["All coupons for this offer are taken.", "نفدت قسائم هذا العرض."],
   not_enough_points: ["You do not have enough points for this coupon.", "ليست لديك نقاط كافية لهذه القسيمة."],
-  already_claimed: ["You already have this coupon.", "لديك هذه القسيمة بالفعل."],
+  already_claimed: ["You already got this coupon. Each player can get it once.", "حصلت على هذه القسيمة من قبل. يمكن لكل لاعب الحصول عليها مرة واحدة."],
   coupon_unavailable: ["This coupon was used or has expired.", "هذه القسيمة مستعملة أو منتهية الصلاحية."],
   code_invalid: ["This code is wrong, used or expired.", "هذا الرمز خاطئ أو مستعمل أو منتهي الصلاحية."],
   bill_invalid: ["Enter a valid bill total.", "أدخل قيمة فاتورة صحيحة."],

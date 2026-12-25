@@ -64,6 +64,12 @@ Without the values below, the app shows Google's test ads, which earn no points.
 
 Ads need a development or release build of the app. They do not run in Expo Go or on the web.
 
+## Offers and coupons
+
+A business sets each offer's discount, last day and number of uses (the total across all players) on the Offers page, and can edit them at any time. Coupons that players already have keep their old discount and last day.
+
+Admins can do the same for any business: open `/admin` and press "Offers" next to it. Offers added by an admin need no plan and do not count towards the plan's live offers.
+
 ## Business plans
 
 A business needs a monthly plan to put offers live. It chooses one under Plans in the portal and pays you directly. An admin then presses "Confirm payment" at `/admin`, which starts one month. Plans do not renew by themselves.

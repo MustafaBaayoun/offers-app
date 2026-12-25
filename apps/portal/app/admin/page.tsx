@@ -1,4 +1,5 @@
 import { money } from "@offers/shared";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getStrings } from "@/lib/i18n";
 import { supabase, type Business } from "@/lib/supabase";
@@ -59,7 +60,7 @@ export default async function AdminPage() {
       <div className="scroll">
         <table>
           <thead>
-            <tr><th>{t.name}</th><th>{t.category}</th><th>{t.city}</th><th>{t.phone}</th><th></th><th></th></tr>
+            <tr><th>{t.name}</th><th>{t.category}</th><th>{t.city}</th><th>{t.phone}</th><th></th><th></th><th></th></tr>
           </thead>
           <tbody>
             {(data as Business[]).map((b) => {
@@ -68,6 +69,7 @@ export default async function AdminPage() {
                 <tr key={b.id}>
                   <td>{b.name}</td><td>{b.category}</td><td>{b.city}</td><td><bdi>{b.phone}</bdi></td>
                   <td>{label[b.status]}</td>
+                  <td><Link href={`/admin/${b.id}`}>{t.offers}</Link></td>
                   <td>
                     <form action={setBusinessStatus.bind(null, b.id, next)}>
                       <button className="plain">{next === "approved" ? t.approve : t.block}</button>
