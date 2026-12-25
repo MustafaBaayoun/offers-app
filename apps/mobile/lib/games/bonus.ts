@@ -73,3 +73,9 @@ export function crash<G extends { over: boolean; bonus: Bonus }>(game: G): G {
     bonus: { ...bonus, combo: 0, hearts: bonus.hearts - 1, safe: SAFE_SECONDS, notice: { kind: "saved", left: NOTICE_SECONDS } },
   };
 }
+
+/** A crash in a puzzle, where time does not pass: a second chance if there is one, or the end of the round. */
+export function rescue<G extends { over: boolean; bonus: Bonus }>(game: G): G {
+  const next = crash(game);
+  return { ...next, bonus: { ...next.bonus, safe: 0 } };
+}

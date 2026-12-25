@@ -7,13 +7,25 @@ import { useApp } from "../session";
 import { Button, Card, Txt, colors, styles } from "../ui";
 import { level, multiplierText, type Bonus } from "./bonus";
 
-export type GameName = "bird" | "road";
+export const GAMES = ["bird", "road", "tower", "blocks", "tiles", "jars"] as const;
+export type GameName = (typeof GAMES)[number];
 
 export async function loadBest(game: GameName): Promise<number> {
   const best = await AsyncStorage.getItem(`best-score:${game}`);
   if (best !== null) return Number(best) || 0;
   // Older versions gave 1 for each pipe or row, and now it is 10.
   return Number(await AsyncStorage.getItem(`best:${game}`)) * 10 || 0;
+}
+
+/** The player's board number in a game with boards. It goes up each time finish is called, and is kept on the phone. */
+export function useStage(game: GameName): { stage: number; finish: () => void } {
+  const [stage, setStage] = useState(1);
+  useEffect(() => { AsyncStorage.getItem(`stage:${game}`).then((saved) => setStage(Number(saved) || 1)); }, [game]);
+  function finish() {
+    setStage(stage + 1);
+    AsyncStorage.setItem(`stage:${game}`, String(stage + 1));
+  }
+  return { stage, finish };
 }
 
 /** Calls onFrame with the seconds since the last frame, while running and while the app is open. */
@@ -48,10 +60,14 @@ const COMBO_COLORS = ["#5d6a64", "#0b6b4f", "#2b6cb0", "#6b4fa0", "#b4470f"]; //
 
 type Phase = "ready" | "playing" | "over";
 
-export function GameFrame({ name, phase, score, bonus, comboLeft, help, onStart, children, controls }: {
+export function GameFrame({ name, phase, score, bonus, comboLeft, help, stage, won, onStart, children, controls }: {
   name: GameName; phase: Phase; score: number; bonus: Bonus;
   /** How much of the time to keep the combo is left, from 0 to 1. Leave it out if the combo has no time limit. */
-  comboLeft?: number; help: string; onStart: () => void; children: ReactNode; controls?: ReactNode;
+  comboLeft?: number; help: string;
+  /** The next board to play, in a game with boards. */
+  stage?: number;
+  /** The round ended because the board was cleared. */
+  won?: boolean; onStart: () => void; children: ReactNode; controls?: ReactNode;
 }) {
   const { lang, t } = useApp();
   const [best, setBest] = useState(0);
@@ -111,7 +127,8 @@ export function GameFrame({ name, phase, score, bonus, comboLeft, help, onStart,
         {phase !== "playing" && (
           <View style={{ position: "absolute", top: 0, bottom: 0, start: 0, end: 0, justifyContent: "center", padding: 24 }}>
             <Card>
-              <Txt title>{phase === "over" ? `${t.score}: ${score}` : t.ready}</Txt>
+              <Txt title>{phase === "ready" ? stage ? `${t.board} ${stage}` : t.ready : won ? t.cleared : `${t.score}: ${score}`}</Txt>
+              {phase === "over" && won && <Txt>{t.score}: {score}</Txt>}
               {phase === "over" && earned?.result === "granted" && (
                 <Text style={{ fontSize: 18, fontWeight: "700", color: colors.brand, writingDirection: lang === "ar" ? "rtl" : "ltr" }}>{t.roundEarned(earned.points)}</Text>
               )}
@@ -121,7 +138,7 @@ export function GameFrame({ name, phase, score, bonus, comboLeft, help, onStart,
               {phase === "over" && bonus.extra > 0 && <Txt>{t.comboBonus}: {bonus.extra}</Txt>}
               <Txt muted>{help}</Txt>
               {phase === "ready" && <Txt muted>{t.heartHelp}</Txt>}
-              <Button label={phase === "over" ? t.playAgain : t.play} busy={locked} onPress={onStart} />
+              <Button label={phase === "ready" ? t.play : won ? `${t.board} ${stage}` : t.playAgain} busy={locked} onPress={onStart} />
             </Card>
           </View>
         )}
