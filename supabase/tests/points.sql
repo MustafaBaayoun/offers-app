@@ -8,6 +8,7 @@ update points_settings set ads_per_day = 3;
 set role authenticated;
 set request.jwt.claim.sub = :owner;
 select create_business('Cedar Cafe', 'Cafe', 'Beirut', '') as biz \gset
+select pg_temp.give_plan(:'biz', 'starter');
 select set_business_status(:'biz', 'approved');
 select pg_temp.expect_error(format(
   'insert into offers (business_id, title_en, percent_off, period, ends_at, points_price) values (%L, ''x'', 26, ''daily'', now() + interval ''1 day'', 20)',

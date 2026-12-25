@@ -1,7 +1,7 @@
 import { offerTitle, periodLabel, type Period } from "@offers/shared";
 import { getStrings } from "@/lib/i18n";
 import { requireBusiness, supabase } from "@/lib/supabase";
-import { setOfferStatus } from "../actions";
+import { StatusButton } from "./status";
 import { OfferForm } from "./form";
 
 export default async function OffersPage() {
@@ -38,9 +38,8 @@ export default async function OffersPage() {
                     <td>{ended ? t.ended : t[offer.status as "live" | "paused" | "draft"]}</td>
                     <td>
                       {!ended && (
-                        <form action={setOfferStatus.bind(null, offer.id, live ? "paused" : "live")}>
-                          <button className="plain">{live ? t.pause : t.resume}</button>
-                        </form>
+                        <StatusButton id={offer.id} next={live ? "paused" : "live"}
+                          label={live ? t.pause : offer.status === "draft" ? t.publish : t.resume} />
                       )}
                     </td>
                   </tr>

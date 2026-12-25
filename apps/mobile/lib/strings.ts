@@ -33,9 +33,16 @@ const en = {
   games: "Games", play: "Play", playAgain: "Play again", ready: "Ready?", score: "Score", best: "Best",
   birdGame: "Little Bird", birdHelp: "Tap to flap between the pipes. Catch stars in a row to multiply your score.",
   roadGame: "Cross the Road", roadHelp: "Tap to hop forward, and use the arrows to dodge the cars. Quick hops in a row multiply your score.",
+  towerGame: "Tower Builder", towerHelp: "Tap to drop the block on the tower. What hangs over the edge falls off. Perfect drops in a row multiply your score and make the tower wider again.",
+  blocksGame: "Block Meadow", blocksHelp: "Drag the pieces onto the board. Full rows and columns disappear. Clear lines often to multiply your score. The round ends when no piece fits.",
+  tilesGame: "Tile Picnic", tilesHelp: "Tap the free tiles to collect them. Three of a kind disappear. Matches in a row multiply your score. The round ends when the tray is full.",
+  jarsGame: "Color Jars", jarsHelp: "Tap a jar, then tap another to pour. Colors only go on the same color or into an empty jar. Fill each jar with one color.",
+  board: "Board", cleared: "Board cleared!", undo: "Undo", restart: "Start over", jar: "Jar", empty: "empty",
+  tileNames: ["Apple", "Sun", "Leaf", "Drop", "Moon", "Star", "Flower", "Fish", "Mushroom", "Cloud", "Heart", "Gem"],
+  colorNames: ["red", "yellow", "green", "blue", "purple", "orange", "pink", "teal", "brown", "gray"],
   left: "Left", right: "Right", forward: "Forward", back: "Back",
   combo: "Combo", longestCombo: "Longest combo", comboBonus: "Extra score from combos", secondChances: "Second chances",
-  heartEarned: "Second chance!", saved: "Saved! Keep going", heartHelp: "A combo of 10 earns a second chance ♥ that saves you from a crash.",
+  heartEarned: "Second chance!", saved: "Saved! Keep going", heartHelp: "A combo of 10 earns a second chance ♥ that saves your round once.",
 };
 export type Strings = typeof en;
 
@@ -72,9 +79,16 @@ const ar: Strings = {
   games: "الألعاب", play: "العب", playAgain: "العب مرة أخرى", ready: "جاهز؟", score: "النتيجة", best: "أفضل نتيجة",
   birdGame: "العصفور الصغير", birdHelp: "اضغط ليرفرف العصفور بين الأنابيب. التقط نجومًا متتالية لمضاعفة نتيجتك.",
   roadGame: "اعبر الطريق", roadHelp: "اضغط للقفز إلى الأمام، واستخدم الأسهم لتفادي السيارات. القفزات السريعة المتتالية تضاعف نتيجتك.",
+  towerGame: "بناء البرج", towerHelp: "اضغط لإسقاط المكعب فوق البرج. كل ما يبرز عن الحافة يسقط. الإسقاطات الدقيقة المتتالية تضاعف نتيجتك وتعيد توسيع البرج.",
+  blocksGame: "مرج المكعبات", blocksHelp: "اسحب القطع إلى اللوحة. الصفوف والأعمدة المكتملة تختفي. أكمل الخطوط باستمرار لمضاعفة نتيجتك. تنتهي الجولة عندما لا يبقى مكان لأي قطعة.",
+  tilesGame: "نزهة البطاقات", tilesHelp: "اضغط على البطاقات المكشوفة لجمعها. كل ثلاث بطاقات متشابهة تختفي. المجموعات المتتالية تضاعف نتيجتك. تنتهي الجولة عندما يمتلئ الصف السفلي.",
+  jarsGame: "برطمانات الألوان", jarsHelp: "اضغط على برطمان ثم على آخر لصب اللون. لا يُصب اللون إلا فوق لون مثله أو في برطمان فارغ. املأ كل برطمان بلون واحد.",
+  board: "اللوحة", cleared: "أكملت اللوحة!", undo: "تراجع", restart: "ابدأ من جديد", jar: "برطمان", empty: "فارغ",
+  tileNames: ["تفاحة", "شمس", "ورقة", "قطرة", "قمر", "نجمة", "زهرة", "سمكة", "فطر", "سحابة", "قلب", "جوهرة"],
+  colorNames: ["أحمر", "أصفر", "أخضر", "أزرق", "بنفسجي", "برتقالي", "وردي", "فيروزي", "بني", "رمادي"],
   left: "يسار", right: "يمين", forward: "إلى الأمام", back: "إلى الخلف",
   combo: "سلسلة", longestCombo: "أطول سلسلة", comboBonus: "نتيجة إضافية من السلاسل", secondChances: "الفرص الثانية",
-  heartEarned: "فرصة ثانية!", saved: "نجوت! أكمل اللعب", heartHelp: "سلسلة من 10 تمنحك فرصة ثانية ♥ تنقذك من الاصطدام.",
+  heartEarned: "فرصة ثانية!", saved: "نجوت! أكمل اللعب", heartHelp: "سلسلة من 10 تمنحك فرصة ثانية ♥ تنقذ جولتك مرة واحدة.",
 };
 
 export const strings: Record<Lang, Strings> = { en, ar };

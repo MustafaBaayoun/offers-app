@@ -48,7 +48,7 @@ Players can also log in with Google or a Lebanese mobile number. The app shows e
 
 Points from games and video ads share one balance, which players spend on offers.
 
-A finished game round of at least 20 seconds gives 2 points, up to 10 rounds a day. The server times the round and never sees the score: Google Play does not allow loyalty points in games to depend on performance, and a phone could send a fake score. The numbers are in the `points_settings` table.
+A finished game round of at least 20 seconds gives 2 points, up to 10 rounds a day. The server times the round and never sees the score: Google Play does not allow loyalty points in games to depend on performance, and a phone could send a fake score. The numbers are in the `points_settings` table. In Tile Picnic and Color Jars a round is one board, so clearing it also finishes the round.
 
 ### Video ads
 
@@ -63,6 +63,18 @@ Without the values below, the app shows Google's test ads, which earn no points.
 5. In each ad unit's settings, turn on server-side verification with the URL `https://<project>.supabase.co/functions/v1/ad-reward`.
 
 Ads need a development or release build of the app. They do not run in Expo Go or on the web.
+
+## Business plans
+
+A business needs a monthly plan to put offers live. It chooses one under Plans in the portal and pays you directly. An admin then presses "Confirm payment" at `/admin`, which starts one month. Plans do not renew by themselves.
+
+| Plan | Price | Live offers | Reports |
+| --- | --- | --- | --- |
+| Starter | $7.99 | 2 | Totals |
+| Growth | $13.99 | 10 | Adds weekly sales and best offers |
+| Pro | $19.99 | Unlimited | Adds a spreadsheet download |
+
+Prices and offer limits are in the `business_plans` table. Offers that are already live run to their last day, even if the plan ends first.
 
 ## Checks
 

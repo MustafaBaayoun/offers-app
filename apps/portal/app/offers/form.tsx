@@ -27,7 +27,10 @@ export function OfferForm({ t, lang }: { t: Strings; lang: Lang }) {
       </div>
       <p className="muted">{t.pointsHelp}</p>
       {state?.error && <p className="error" role="alert">{state.error}</p>}
-      <div><button disabled={busy}>{t.publish}</button></div>
+      <div className="buttons">
+        <button disabled={busy}>{t.publish}</button>
+        <button name="intent" value="draft" className="quiet" disabled={busy}>{t.saveDraft}</button>
+      </div>
     </form>
   );
 }
