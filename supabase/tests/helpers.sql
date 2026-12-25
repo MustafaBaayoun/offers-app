@@ -13,3 +13,10 @@ begin
   end;
   raise exception 'FAILED: % succeeded, expected "%"', p_sql, p_error;
 end $$;
+
+-- A paid month, for tests that need live offers.
+create function pg_temp.give_plan(p_business_id uuid, p_plan public.business_plan) returns void
+language sql security definer as $$
+  insert into public.business_subscriptions (business_id, plan, price_usd, starts_at, ends_at)
+  values (p_business_id, p_plan, 0, now(), now() + interval '1 month');
+$$;

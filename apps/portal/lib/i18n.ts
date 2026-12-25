@@ -23,6 +23,16 @@ const en = {
   check: "Check code", off: "off", bill: "Bill total before discount", currency: "Currency", confirm: "Redeem coupon",
   done: "Coupon redeemed", collect: "Collect from the customer", discount: "Discount", next: "Next coupon", cancel: "Cancel",
   approve: "Approve", block: "Block", approved: "Approved", pendingShort: "Pending", blockedShort: "Blocked",
+  plans: "Plans", perMonth: "per month", currentPlan: "Current plan", noPlan: "You do not have a plan yet.",
+  until: "Paid until", noPlanBanner: "You need a plan to publish offers.", seePlans: "See plans",
+  liveOffers: "Live offers", unlimited: "Unlimited live offers",
+  totals: "Coupon and sales totals", trends: "Weekly sales and best offers", csv: "Download sales as a spreadsheet",
+  choosePlan: "Choose", renewPlan: "Renew", planPhone: "Phone number we can call about payment",
+  planHelp: "Prices are in US dollars. Your plan starts when we confirm your payment, and lasts one month. It does not renew by itself.",
+  planChange: "A higher plan starts right away. A renewal or a lower plan starts when the months you paid for end. Offers that are already live stay live until their last day.",
+  requested: "Waiting for payment", requestedHelp: "We will call you to arrange payment. You can choose another plan until then.", cancelRequest: "Cancel request",
+  businesses: "Businesses", date: "Date", saveDraft: "Save as draft", planRequests: "Plan requests", noRequests: "No plan requests.", plan: "Plan", price: "Price", requestedOn: "Requested",
+  confirmPaid: "Confirm payment", decline: "Decline", byWeek: "By week", week: "Week starting", bestOffers: "Growth and Pro also show weekly sales and your best offers.",
 };
 export type Strings = typeof en;
 
@@ -48,6 +58,16 @@ const ar: Strings = {
   check: "تحقق من الرمز", off: "خصم", bill: "قيمة الفاتورة قبل الخصم", currency: "العملة", confirm: "صرف القسيمة",
   done: "تم صرف القسيمة", collect: "المبلغ المطلوب من الزبون", discount: "الخصم", next: "القسيمة التالية", cancel: "إلغاء",
   approve: "موافقة", block: "حظر", approved: "موافق عليه", pendingShort: "بالانتظار", blockedShort: "محظور",
+  plans: "الاشتراكات", perMonth: "شهريًا", currentPlan: "اشتراكك الحالي", noPlan: "ليس لديك اشتراك بعد.",
+  until: "مدفوع حتى", noPlanBanner: "تحتاج إلى اشتراك لنشر العروض.", seePlans: "عرض الاشتراكات",
+  liveOffers: "العروض المنشورة", unlimited: "عروض منشورة بلا حد",
+  totals: "مجموع القسائم والمبيعات", trends: "المبيعات الأسبوعية وأفضل العروض", csv: "تنزيل المبيعات كجدول بيانات",
+  choosePlan: "اختيار", renewPlan: "تجديد", planPhone: "رقم هاتف نتصل بك عليه بشأن الدفع",
+  planHelp: "الأسعار بالدولار الأميركي. يبدأ اشتراكك عندما نؤكد الدفع، ويستمر شهرًا واحدًا، ولا يتجدد تلقائيًا.",
+  planChange: "يبدأ الاشتراك الأعلى فورًا. أما التجديد أو الاشتراك الأدنى فيبدأ بعد انتهاء الأشهر المدفوعة. تبقى العروض المنشورة حتى آخر يوم لها.",
+  requested: "بانتظار الدفع", requestedHelp: "سنتصل بك لترتيب الدفع. يمكنك اختيار اشتراك آخر حتى ذلك الحين.", cancelRequest: "إلغاء الطلب",
+  businesses: "المتاجر", date: "التاريخ", saveDraft: "حفظ كمسودة", planRequests: "طلبات الاشتراك", noRequests: "لا توجد طلبات اشتراك.", plan: "الاشتراك", price: "السعر", requestedOn: "تاريخ الطلب",
+  confirmPaid: "تأكيد الدفع", decline: "رفض", byWeek: "حسب الأسبوع", week: "أسبوع يبدأ في", bestOffers: "يعرض اشتراكا Growth وPro أيضًا المبيعات الأسبوعية وأفضل عروضك.",
 };
 
 export async function getLang(): Promise<Lang> {
