@@ -31,13 +31,13 @@ export default function Offers() {
       .overrideTypes<Offer[], { merge: false }>();
   });
 
-  const claim = async (id: string) => {
+  const claim = async ({ id, points_price }: Offer) => {
     setBusy(id);
     setProblem(null);
     const { data, error } = await supabase.rpc("claim_offer", { p_offer_id: id });
     setBusy(null);
     if (error) setProblem({ id, text: errorText(error, lang) });
-    else router.push({ pathname: "/coupon/[id]", params: { id: data as string } });
+    else router.push({ pathname: "/coupon/[id]", params: { id: data as string, spent: points_price } });
   };
 
   if (!items && !failed) return <ActivityIndicator style={styles.screen} />;
@@ -57,7 +57,8 @@ export default function Offers() {
           </View>
           <Txt muted>{periodLabel[lang][item.period]} · {t.until} {formatDay(item.ends_at)}</Txt>
           {problem?.id === item.id && <Txt error>{problem.text}</Txt>}
-          <Button label={item.points_price > 0 ? `${t.claim} · ${item.points_price} ${t.points}` : t.claim} busy={busy === item.id} onPress={() => claim(item.id)} />
+          {points && item.points_price > points.balance && <Txt muted>{t.pointsMissing(item.points_price - points.balance)}</Txt>}
+          <Button label={`${t.claim} · ${item.points_price > 0 ? `${item.points_price} ${t.points}` : t.free}`} busy={busy === item.id} onPress={() => claim(item)} />
         </Card>
       )}
     />
