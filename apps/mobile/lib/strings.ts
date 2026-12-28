@@ -1,7 +1,7 @@
 import type { Lang } from "@offers/shared";
 
 const en = {
-  appName: "Offers", tagline: "Discounts at shops near you", login: "Log in", signup: "Create account",
+  tagline: "Discounts at shops near you", login: "Log in", signup: "Create account",
   name: "Name", email: "Email", password: "Password", birthDate: "Birth date (YYYY-MM-DD)",
   badDate: "Enter your birth date like 1995-04-30.", adult: "You need to be 18 or older to claim offers.",
   haveAccount: "I already have an account", noAccount: "Create a new account",
@@ -53,7 +53,7 @@ const en = {
 export type Strings = typeof en;
 
 const ar: Strings = {
-  appName: "عروض", tagline: "خصومات في متاجر قريبة منك", login: "تسجيل الدخول", signup: "إنشاء حساب",
+  tagline: "خصومات في متاجر قريبة منك", login: "تسجيل الدخول", signup: "إنشاء حساب",
   name: "الاسم", email: "البريد الإلكتروني", password: "كلمة المرور", birthDate: "تاريخ الميلاد (سنة-شهر-يوم)",
   badDate: "اكتب تاريخ ميلادك بهذا الشكل: 1995-04-30.", adult: "يجب أن يكون عمرك 18 سنة أو أكثر للحصول على العروض.",
   haveAccount: "لدي حساب", noAccount: "إنشاء حساب جديد",

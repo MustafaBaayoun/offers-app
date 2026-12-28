@@ -7,7 +7,7 @@ import { logout, toggleLang } from "./actions";
 import { Nav } from "./nav";
 import "./globals.css";
 
-export const metadata: Metadata = { title: "Business portal" };
+export const metadata: Metadata = { title: "PerkPlay | Business portal" };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const { lang, t } = await getStrings();
@@ -32,7 +32,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
                 <path fill="#183e34" d="M42 39.5c0-2.4 2.6-3.8 4.6-2.6l17 10.5c1.9 1.2 1.9 4 0 5.2l-17 10.5c-2 1.2-4.6-.2-4.6-2.6z" />
               </g>
             </svg>
-            <strong>{business?.name ?? t.portal}</strong>
+            <div>
+              <strong className="wordmark" dir="ltr">Perk<span>Play</span></strong>
+              <small>{business?.name ?? t.portal}</small>
+            </div>
           </div>
           {links.length > 0 && <Nav links={links} />}
           <div className="tools">

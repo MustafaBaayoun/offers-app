@@ -40,7 +40,6 @@ export function Button({ label, icon, onPress, busy, disabled, kind = "main" }: 
 
 /** The app's symbol and name. */
 export function Brand() {
-  const { t } = useApp();
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 12, marginTop: 32 }}>
       <Svg width={48} height={48} viewBox="0 0 100 100">
@@ -50,7 +49,7 @@ export function Brand() {
           <Path fill={colors.brand} d="M42 39.5c0-2.4 2.6-3.8 4.6-2.6l17 10.5c1.9 1.2 1.9 4 0 5.2l-17 10.5c-2 1.2-4.6-.2-4.6-2.6z" />
         </G>
       </Svg>
-      <Text style={styles.percent}>{t.appName}</Text>
+      <Text style={styles.percent}>Perk<Text style={{ color: colors.accent }}>Play</Text></Text>
     </View>
   );
 }
