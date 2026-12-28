@@ -6,7 +6,7 @@ import { Heading, Notices, useBusiness } from "../../../lib/business";
 import { shareSales } from "../../../lib/sales";
 import { useApp } from "../../../lib/session";
 import { supabase } from "../../../lib/supabase";
-import { Button, Card, Txt, colors, styles } from "../../../lib/ui";
+import { Button, Card, Hero, HeroText, Txt, colors, styles } from "../../../lib/ui";
 import { useList } from "../../../lib/useList";
 
 type Week = { week: string; redeemed: number; sales_usd: number; sales_lbp: number };
@@ -61,13 +61,12 @@ export default function Dashboard() {
       {report && (
         <>
           <Txt muted>{b.last30}. {b.salesNote}</Txt>
+          <Hero label={b.sales} value={both(sum("sales_usd"), sum("sales_lbp"))}>
+            <HeroText>{b.discounts}: {both(sum("discount_usd"), sum("discount_lbp")).split("\n").map((part) => `\u2068${part}\u2069`).join(" + ")}</HeroText>
+          </Hero>
           <View style={{ flexDirection: "row", gap: 12 }}>
             <Total label={b.claimed} value={String(sum("claimed"))} />
             <Total label={b.redeemed} value={String(sum("redeemed"))} />
-          </View>
-          <View style={{ flexDirection: "row", gap: 12 }}>
-            <Total label={b.sales} value={both(sum("sales_usd"), sum("sales_lbp"))} />
-            <Total label={b.discounts} value={both(sum("discount_usd"), sum("discount_lbp"))} />
           </View>
           {plan?.plan === "pro" && <Button kind="outline" label={b.csv} busy={busy} onPress={share} />}
           {!!error && <Txt error>{error}</Txt>}

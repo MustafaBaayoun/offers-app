@@ -6,7 +6,7 @@ import { PointsCard } from "../../lib/PointsCard";
 import { usePoints } from "../../lib/points";
 import { useApp } from "../../lib/session";
 import { supabase } from "../../lib/supabase";
-import { Button, Card, Txt, formatDay, styles } from "../../lib/ui";
+import { Button, Card, Pill, Txt, formatDay, styles } from "../../lib/ui";
 import { useList } from "../../lib/useList";
 
 type Offer = {
@@ -59,7 +59,8 @@ export default function Offers() {
               </View>
               <Text style={styles.percent}>{item.percent_off}%</Text>
             </View>
-            <Txt muted>{periodLabel[lang][item.period]} · {t.until} {formatDay(item.ends_at)}</Txt>
+            <Pill>{periodLabel[lang][item.period]}</Pill>
+            <Txt muted>{t.until} {formatDay(item.ends_at)}</Txt>
             {problem?.id === item.id && <Txt error>{problem.text}</Txt>}
             {missing > 0 && <Txt muted>{t.pointsMissing(missing)}</Txt>}
             <Button label={taken ? t.taken : `${t.claim} · ${item.points_price > 0 ? `${item.points_price} ${t.points}` : t.free}`} busy={busy === item.id} disabled={taken || missing > 0} onPress={() => claim(item)} />

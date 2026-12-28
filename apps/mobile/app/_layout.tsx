@@ -2,7 +2,7 @@ import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { View } from "react-native";
 import { AppProvider, useApp } from "../lib/session";
-import { colors } from "../lib/ui";
+import { headerLook } from "../lib/ui";
 
 export default function RootLayout() {
   return <AppProvider><Screens /></AppProvider>;
@@ -14,7 +14,7 @@ function Screens() {
   return (
     <View style={{ flex: 1, direction: lang === "ar" ? "rtl" : "ltr" }}>
       <StatusBar style="dark" />
-      <Stack screenOptions={{ headerTintColor: colors.brand, headerBackButtonDisplayMode: "minimal" }}>
+      <Stack screenOptions={{ ...headerLook, headerBackButtonDisplayMode: "minimal" }}>
         <Stack.Protected guard={mode === "player" && !!session && !needsProfile}>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="coupon/[id]" options={{ title: t.coupons }} />

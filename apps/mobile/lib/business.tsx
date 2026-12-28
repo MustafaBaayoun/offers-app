@@ -82,7 +82,7 @@ export function Notices() {
     business.status !== "blocked" && !plan && b.noPlanBanner,
   ].filter((notice) => notice !== false);
   return notices.map((notice) => (
-    <View key={notice} style={{ backgroundColor: "#fff6dc", borderColor: "#e5d08a", borderWidth: 1, borderRadius: 12, padding: 12 }}>
+    <View key={notice} style={{ backgroundColor: "#faf5e8", borderColor: colors.accent, borderWidth: 1, borderRadius: 16, padding: 14 }}>
       <Txt>{notice}</Txt>
     </View>
   ));

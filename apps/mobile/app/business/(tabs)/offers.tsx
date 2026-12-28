@@ -5,7 +5,7 @@ import { ActivityIndicator, FlatList, Text, View } from "react-native";
 import { Notices, useBusiness } from "../../../lib/business";
 import { useApp } from "../../../lib/session";
 import { supabase } from "../../../lib/supabase";
-import { Button, Card, Txt, colors, formatDay, styles } from "../../../lib/ui";
+import { Button, Card, Pill, Txt, formatDay, styles } from "../../../lib/ui";
 import { useList } from "../../../lib/useList";
 
 type Offer = {
@@ -63,9 +63,9 @@ export default function BusinessOffers() {
         return (
           <Card>
             <View style={styles.row}>
-              <View style={{ flex: 1, gap: 2 }}>
+              <View style={{ flex: 1, gap: 6 }}>
                 <Txt title>{offerTitle(item, lang)}</Txt>
-                <Text style={{ fontSize: 14, fontWeight: "700", color: state === "live" ? colors.brand : colors.muted }}>{b[state]}</Text>
+                <Pill quiet={state !== "live"}>{b[state]}</Pill>
               </View>
               <Text style={styles.percent}>{item.percent_off}%</Text>
             </View>
