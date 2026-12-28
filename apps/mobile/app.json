@@ -2,7 +2,7 @@
   "expo": {
     "name": "PerkPlay",
     "slug": "offers-app",
-    "version": "1.6.1",
+    "version": "1.6.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -19,7 +19,7 @@
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.offersapp.player",
-      "versionCode": 10
+      "versionCode": 11
     },
     "web": {
       "favicon": "./assets/favicon.png",
@@ -29,6 +29,11 @@
     "plugins": [
       "expo-router",
       "expo-localization",
+      ["expo-splash-screen", {
+        "backgroundColor": "#183E34",
+        "image": "./assets/splash-icon.png",
+        "imageWidth": 180
+      }],
       ["expo-camera", {
         "cameraPermission": "The camera scans the coupon codes that customers show you.",
         "microphonePermission": false,

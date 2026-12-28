@@ -1,8 +1,13 @@
 import { Stack } from "expo-router";
+import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
+import { useEffect } from "react";
 import { View } from "react-native";
 import { AppProvider, useApp } from "../lib/session";
 import { headerLook } from "../lib/ui";
+
+// Keeps the opening screen up until there is something to show, instead of a blank page.
+SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   return <AppProvider><Screens /></AppProvider>;
@@ -10,6 +15,7 @@ export default function RootLayout() {
 
 function Screens() {
   const { session, ready, needsProfile, mode, lang, t } = useApp();
+  useEffect(() => { if (ready) SplashScreen.hide(); }, [ready]);
   if (!ready) return null;
   return (
     <View style={{ flex: 1, direction: lang === "ar" ? "rtl" : "ltr" }}>
