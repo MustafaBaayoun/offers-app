@@ -1,12 +1,12 @@
 import { errorText, isRealDate } from "@offers/shared";
 import { useEffect, useState } from "react";
-import { KeyboardAvoidingView, Platform, ScrollView, Text } from "react-native";
+import { KeyboardAvoidingView, Platform, ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { GoogleLogo } from "../lib/GoogleLogo";
 import { latinDigits, lebaneseMobile } from "../lib/input";
 import { useApp } from "../lib/session";
 import { loginMethods, resetPassword, sendPhoneCode, signInWithGoogle, supabase, type LoginMethods } from "../lib/supabase";
-import { Button, Card, Field, Txt, styles } from "../lib/ui";
+import { Brand, Button, Card, Field, Txt, styles } from "../lib/ui";
 
 type Step = "login" | "signup" | "confirm" | "forgot" | "reset" | "phone" | "phoneCode";
 
@@ -98,7 +98,7 @@ export default function Login() {
     <SafeAreaView style={styles.screen}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          <Text style={[styles.percent, { marginTop: 32 }]}>{t.appName}</Text>
+          <Brand />
           <Txt muted>{isPlayer ? t.tagline : t.businessTagline}</Txt>
           <Card>
             {step === "signup" && isPlayer && <Field label={t.name} value={name} onChangeText={setName} autoComplete="name" maxLength={80} />}

@@ -1,7 +1,7 @@
-import { ScrollView, Text } from "react-native";
+import { ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useApp } from "../lib/session";
-import { Button, Card, Txt, styles } from "../lib/ui";
+import { Brand, Button, Card, Txt, styles } from "../lib/ui";
 
 /** The first screen: asks once which layout this phone should show. */
 export default function Choose() {
@@ -9,7 +9,7 @@ export default function Choose() {
   return (
     <SafeAreaView style={styles.screen}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Text style={[styles.percent, { marginTop: 32 }]}>{t.appName}</Text>
+        <Brand />
         <Txt title>{t.chooseTitle}</Txt>
         <Card>
           <Txt>{t.playerHelp}</Txt>

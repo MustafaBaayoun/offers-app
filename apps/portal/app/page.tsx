@@ -34,11 +34,15 @@ export default async function Dashboard() {
     <>
       <h1>{t.dashboard}</h1>
       <p className="muted">{t.last30}. {t.salesNote}</p>
+      <div className="hero">
+        <span>{t.sales}</span>
+        <b>{both(sum("sales_usd"), sum("sales_lbp"))}</b>
+        <span>{t.discounts}: <bdi>{money(sum("discount_usd"), "USD", lang)}</bdi>
+          {sum("discount_lbp") > 0 && <> + <bdi>{money(sum("discount_lbp"), "LBP", lang)}</bdi></>}</span>
+      </div>
       <div className="stats">
         <div className="card"><span>{t.claimed}</span><b>{sum("claimed")}</b></div>
         <div className="card"><span>{t.redeemed}</span><b>{sum("redeemed")}</b></div>
-        <div className="card"><span>{t.sales}</span><b>{both(sum("sales_usd"), sum("sales_lbp"))}</b></div>
-        <div className="card"><span>{t.discounts}</span><b>{both(sum("discount_usd"), sum("discount_lbp"))}</b></div>
       </div>
       {plan === "pro" && <p className="muted"><a href="/export" download>{t.csv}</a></p>}
       {!reports && <p className="muted">{t.bestOffers} <Link href="/plans">{t.seePlans}</Link></p>}

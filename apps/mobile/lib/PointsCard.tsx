@@ -1,10 +1,9 @@
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { Text, View } from "react-native";
 import { adsAvailable, watchAd } from "./ads";
 import type { Points } from "./points";
 import { useApp } from "./session";
-import { Button, Card, Txt, styles } from "./ui";
+import { Button, Hero, HeroText } from "./ui";
 
 export function PointsCard({ points, reload }: { points: Points; reload: () => Promise<Points | null> }) {
   const { session, t } = useApp();
@@ -32,21 +31,17 @@ export function PointsCard({ points, reload }: { points: Points; reload: () => P
   };
 
   return (
-    <Card>
-      <View style={styles.row}>
-        <Txt title>{t.yourPoints}</Txt>
-        <Text style={styles.percent}>{points.balance}</Text>
-      </View>
+    <Hero label={t.yourPoints} value={String(points.balance)}>
       {adsAvailable && (points.ads_left > 0
         ? (
           <>
-            <Txt muted>{t.adOffer(points.points_per_ad, points.ads_left)}</Txt>
-            <Button label={t.watchAd} busy={busy} onPress={watch} />
+            <HeroText>{t.adOffer(points.points_per_ad, points.ads_left)}</HeroText>
+            <Button kind="accent" label={t.watchAd} busy={busy} onPress={watch} />
           </>
         )
-        : <Txt muted>{t.adsDone}</Txt>)}
-      {!!notice && <Txt>{notice}</Txt>}
-      <Button kind="plain" label={t.pointsHistory} onPress={() => router.push("/points")} />
-    </Card>
+        : <HeroText>{t.adsDone}</HeroText>)}
+      {!!notice && <HeroText>{notice}</HeroText>}
+      <Button kind="onHero" label={t.pointsHistory} onPress={() => router.push("/points")} />
+    </Hero>
   );
 }

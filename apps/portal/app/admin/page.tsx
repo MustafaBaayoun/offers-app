@@ -67,7 +67,7 @@ export default async function AdminPage() {
               return (
                 <tr key={b.id}>
                   <td>{b.name}</td><td>{b.category}</td><td>{b.city}</td><td><bdi>{b.phone}</bdi></td>
-                  <td>{label[b.status]}</td>
+                  <td><span className={b.status === "approved" ? "pill" : "pill quiet"}>{label[b.status]}</span></td>
                   <td><Link href={`/admin/${b.id}`}>{t.offers}</Link></td>
                   <td>
                     <form action={setBusinessStatus.bind(null, b.id, next)}>

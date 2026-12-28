@@ -56,7 +56,7 @@ export function useScale(width: number, height: number, reserved: number): numbe
 }
 
 const HEART = "#c2304a";
-const COMBO_COLORS = ["#5d6a64", "#0b6b4f", "#2b6cb0", "#6b4fa0", "#b4470f"]; // From the lowest multiplier to the highest.
+const COMBO_COLORS = [colors.muted, colors.brand, "#2b6cb0", "#6b4fa0", "#b4470f"]; // From the lowest multiplier to the highest.
 
 type Phase = "ready" | "playing" | "over";
 
@@ -178,4 +178,4 @@ export function Piece({ x, y, width, height, color, radius = 0, rotate = 0, opac
   );
 }
 
-export const field: ViewStyle = { direction: "ltr", overflow: "hidden", borderRadius: 12, borderWidth: 1, borderColor: colors.line };
+export const field: ViewStyle = { direction: "ltr", overflow: "hidden", borderRadius: 16, borderWidth: 1, borderColor: colors.line };

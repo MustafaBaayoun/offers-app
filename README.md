@@ -1,4 +1,4 @@
-# Offers
+# PerkPlay
 
 A phone app for players and businesses, and a web portal for businesses and admins, for coupons at partner shops.
 

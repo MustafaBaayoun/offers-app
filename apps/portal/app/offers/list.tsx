@@ -39,7 +39,7 @@ export async function OfferList({ businessId }: { businessId: string }) {
                 <td>{offer.points_price || t.free}</td>
                 <td><bdi>{used} / {offer.max_claims ?? "∞"}</bdi></td>
                 <td><bdi>{dayFormat.format(new Date(offer.ends_at))}</bdi></td>
-                <td>{t[state]}</td>
+                <td><span className={state === "live" ? "pill" : "pill quiet"}>{t[state]}</span></td>
                 <td><Link href={`/offers/${offer.id}`}>{t.edit}</Link></td>
                 <td>
                   {state !== "ended" && (
