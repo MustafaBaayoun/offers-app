@@ -1,6 +1,9 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+// Pages that Google Play and people without an account must be able to open.
+const publicPages = ["/login", "/privacy", "/delete-account"];
+
 // Refreshes the login session and sends signed-out visitors to the login page.
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -15,7 +18,7 @@ export async function proxy(request: NextRequest) {
     },
   });
   const { data } = await client.auth.getUser();
-  if (!data.user && request.nextUrl.pathname !== "/login") {
+  if (!data.user && !publicPages.includes(request.nextUrl.pathname)) {
     return NextResponse.redirect(new URL("/login", request.url));
   }
   return response;

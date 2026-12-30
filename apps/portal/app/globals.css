@@ -78,4 +78,6 @@ video { width: 100%; max-height: 320px; border-radius: 10px; background: #000; o
 .price { color: var(--muted); margin: 0; }
 .price b { color: var(--brand); font-size: 28px; font-variant-numeric: tabular-nums; }
 .notes { margin-top: 20px; }
+.prose { max-width: 720px; margin-inline: auto; }
+.foot { text-align: center; font-size: 14px; }
 .stats + .muted { margin-top: 16px; }

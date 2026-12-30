@@ -1,4 +1,5 @@
-import { errorText, isRealDate } from "@offers/shared";
+import { errorText, isRealDate, siteUrl } from "@offers/shared";
+import { openBrowserAsync } from "expo-web-browser";
 import { useEffect, useState } from "react";
 import { KeyboardAvoidingView, Platform, ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -147,6 +148,7 @@ export default function Login() {
             </Card>
           )}
           <Button kind="plain" label={isPlayer ? t.toBusiness : t.toPlayer} onPress={() => setMode(isPlayer ? "business" : "player")} />
+          <Button kind="plain" label={t.privacy} onPress={() => openBrowserAsync(`${siteUrl}/privacy`)} />
           <Button kind="plain" label={t.language} onPress={() => setLang(lang === "ar" ? "en" : "ar")} />
         </ScrollView>
       </KeyboardAvoidingView>

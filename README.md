@@ -74,9 +74,25 @@ Admins can do the same for any business: open `/admin` and press "Offers" next t
 
 The phone app asks once whether to show the player or the business layout. People can switch at any time under Account, and one login works for both. The phone remembers the choice. It only changes what the app shows: the database still decides who can manage which business.
 
-The business layout does what the portal does for a business: its details, offers, coupon redemption (with the camera or by typing the code), sales reports and plans. Admin work stays in the portal.
+The business layout does what the portal does for a business: its details, offers, coupon redemption (with the camera or by typing the code), and sales reports. Admin work and buying plans stay in the portal.
 
-Before releasing in the app stores, check the plans page against their payment rules. [Google Play](https://support.google.com/googleplay/android-developer/answer/10281818) requires its own billing for some subscriptions, and here businesses pay you directly.
+The app does not sell plans, show their prices or say where to buy them, because [Google Play](https://support.google.com/googleplay/android-developer/answer/10281818) requires its own billing for such sales in an app.
+
+## Google Play
+
+The app's permanent id is `com.perkplay.app`. The portal serves the privacy policy at `/privacy` and the account deletion steps at `/delete-account`, both open to everyone. Their address and the contact email are `siteUrl` and `contactEmail` in `packages/shared/src/index.ts`. Update the policy whenever the apps start to collect something new.
+
+To build the file for Play Console, raise `version` and `versionCode` in `apps/mobile/app.json`, then run this in `apps/mobile`. The upload key is not in this repository.
+
+```bash
+npx expo prebuild --platform android --clean
+cd android && ./gradlew bundleRelease \
+  -PreactNativeArchitectures=armeabi-v7a,arm64-v8a \
+  -Pandroid.injected.signing.store.file=/path/to/upload-key.p12 \
+  -Pandroid.injected.signing.store.password=... \
+  -Pandroid.injected.signing.key.alias=upload \
+  -Pandroid.injected.signing.key.password=...
+```
 
 ## Business plans
 

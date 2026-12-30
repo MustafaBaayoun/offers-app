@@ -12,7 +12,6 @@ export const ticket = icon("M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4zM14 6v1
 export const person = icon("M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0");
 export const chart = icon("M4 20V10M10 20V4M16 20v-7M22 20H2");
 export const scan = icon("M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M4 12h16");
-export const card = icon("M3 6h18v12H3zM3 10h18");
 
 export const gameIcons: Record<GameName, ReturnType<typeof icon>> = {
   bird: icon("M3 12a8 8 0 0 0 8 8c5 0 8-3.5 8-8V9a4 4 0 0 0-8 0c0 2-2 3-8 3zM19 9l3 1-3 1.5M15 8.5h.01"),
