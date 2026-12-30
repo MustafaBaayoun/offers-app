@@ -2,6 +2,7 @@ import { errorText, offerTitle, periodLabel, type Period } from "@offers/shared"
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { ActivityIndicator, FlatList, Text, View } from "react-native";
+import { AdBanner } from "../../lib/AdBanner";
 import { PointsCard } from "../../lib/PointsCard";
 import { usePoints } from "../../lib/points";
 import { useApp } from "../../lib/session";
@@ -47,6 +48,7 @@ export default function Offers() {
       data={items ?? []} keyExtractor={(offer) => offer.id} refreshing={refreshing} onRefresh={() => { refresh(); reload(); }}
       ListHeaderComponent={failed ? <Txt error>{errorText({}, lang)}</Txt> : points ? <PointsCard points={points} reload={reload} /> : undefined}
       ListEmptyComponent={failed ? undefined : <Txt muted>{t.noOffers}</Txt>}
+      ListFooterComponent={<AdBanner />}
       renderItem={({ item }) => {
         const taken = item.coupons.length > 0;
         const missing = points && !taken ? item.points_price - points.balance : 0;

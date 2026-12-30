@@ -54,7 +54,9 @@ A finished game round of at least 20 seconds gives 2 points, up to 10 rounds a d
 
 Players choose to watch a video ad and earn a fixed number of points. Google confirms each finished ad to the `ad-reward` function, which adds the points, so the phone never grants them itself. The rate and daily limit are in the `points_settings` table. Offers that cost points can give up to 25% off.
 
-The Android app id and ad unit are in `apps/mobile/app.config.ts` and `apps/mobile/lib/ads.native.ts`. Builds show Google's test ads, which earn no points, unless you build with `EXPO_PUBLIC_REAL_ADS=yes`. Set it for every Google Play build.
+The Android app id and ad units are in `apps/mobile/app.config.ts` and `apps/mobile/lib/ads.native.ts`. Builds show Google's test ads, which earn no points, unless you build with `EXPO_PUBLIC_REAL_ADS=yes`. Set it for every Google Play build.
+
+Banner ads give no points. They are at the end of the Games, Offers and Coupons lists, away from buttons and never in a game, as AdMob's [placement rules](https://support.google.com/admob/answer/6275345) ask.
 
 These settings are in [AdMob](https://admob.google.com):
 
