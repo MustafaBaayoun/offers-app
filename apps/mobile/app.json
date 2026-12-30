@@ -2,13 +2,13 @@
   "expo": {
     "name": "PerkPlay",
     "slug": "offers-app",
-    "version": "1.6.2",
+    "version": "1.7.1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.offersapp.player"
+      "bundleIdentifier": "com.perkplay.app"
     },
     "android": {
       "adaptiveIcon": {
@@ -18,8 +18,13 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.offersapp.player",
-      "versionCode": 11
+      "package": "com.perkplay.app",
+      "versionCode": 13,
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png",

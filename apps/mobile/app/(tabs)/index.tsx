@@ -1,6 +1,7 @@
 import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useState } from "react";
 import { ScrollView, View } from "react-native";
+import { AdBanner } from "../../lib/AdBanner";
 import { GAMES, loadBest, type GameName } from "../../lib/games/ui";
 import { usePoints } from "../../lib/points";
 import { useApp } from "../../lib/session";
@@ -49,6 +50,7 @@ export default function Games() {
           );
         })}
       </View>
+      <AdBanner />
     </ScrollView>
   );
 }

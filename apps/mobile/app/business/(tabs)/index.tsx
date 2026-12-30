@@ -1,12 +1,11 @@
 import { bestFirst, errorText, money, offerTitle, type OfferStats } from "@offers/shared";
-import { useRouter } from "expo-router";
 import { useState } from "react";
 import { ActivityIndicator, RefreshControl, ScrollView, Text, View } from "react-native";
 import { Heading, Notices, useBusiness } from "../../../lib/business";
 import { shareSales } from "../../../lib/sales";
 import { useApp } from "../../../lib/session";
 import { supabase } from "../../../lib/supabase";
-import { Button, Card, Hero, HeroText, Txt, colors, styles } from "../../../lib/ui";
+import { Button, Hero, HeroText, Txt, colors, styles } from "../../../lib/ui";
 import { useList } from "../../../lib/useList";
 
 type Week = { week: string; redeemed: number; sales_usd: number; sales_lbp: number };
@@ -15,7 +14,6 @@ type Report = { stats: OfferStats[]; titles: Map<string, { title_en: string; tit
 export default function Dashboard() {
   const { lang, t, b } = useApp();
   const { business, plan, reload } = useBusiness();
-  const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const { items, failed, refreshing, refresh } = useList<Report>(async () => {
@@ -70,12 +68,6 @@ export default function Dashboard() {
           </View>
           {plan?.plan === "pro" && <Button kind="outline" label={b.csv} busy={busy} onPress={share} />}
           {!!error && <Txt error>{error}</Txt>}
-          {!report.weeks && (
-            <Card>
-              <Txt muted>{b.bestOffers}</Txt>
-              <Button kind="plain" label={b.seePlans} onPress={() => router.navigate("/business/plans")} />
-            </Card>
-          )}
           {report.weeks && (
             <>
               <Heading>{b.byOffer}</Heading>
