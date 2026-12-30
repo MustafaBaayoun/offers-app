@@ -1,6 +1,8 @@
 import { handle, type AdKey } from "./handler.ts";
 
 const KEYS_URL = "https://www.gstatic.com/admob/reward/verifier-keys.json";
+// The Android rewarded ad unit. ADMOB_AD_UNITS replaces it, for example to add iOS.
+const AD_UNITS = "9387160454";
 const HOUR = 60 * 60 * 1000;
 let cache: { keys: AdKey[]; at: number } = { keys: [], at: 0 };
 
@@ -32,7 +34,7 @@ async function grant(transactionId: string, playerId: string): Promise<string> {
 
 Deno.serve(async (request) => {
   try {
-    const adUnits = (Deno.env.get("ADMOB_AD_UNITS") ?? "").split(",").map((unit) => unit.trim()).filter(Boolean);
+    const adUnits = (Deno.env.get("ADMOB_AD_UNITS") ?? AD_UNITS).split(",").map((unit) => unit.trim()).filter(Boolean);
     return await handle(request.url, { loadKeys, adUnits, grant });
   } catch (error) {
     console.error(error);

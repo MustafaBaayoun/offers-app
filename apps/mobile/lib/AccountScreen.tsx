@@ -1,7 +1,10 @@
 import { errorText, siteUrl } from "@offers/shared";
 import { openBrowserAsync } from "expo-web-browser";
 import { useState, type ReactNode } from "react";
+import { errorText } from "@offers/shared";
+import { useEffect, useState, type ReactNode } from "react";
 import { ScrollView } from "react-native";
+import { changeAdChoices, needsAdChoices } from "./ads";
 import { useApp } from "./session";
 import { supabase } from "./supabase";
 import { Button, Card, Txt, styles } from "./ui";
@@ -14,6 +17,9 @@ export function AccountScreen({ children }: { children?: ReactNode }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [ownsBusiness, setOwnsBusiness] = useState(false);
+  const [adChoices, setAdChoices] = useState(false);
+
+  useEffect(() => { if (isPlayer) needsAdChoices().then(setAdChoices); }, [isPlayer]);
 
   const remove = async () => {
     setBusy(true);
@@ -32,6 +38,7 @@ export function AccountScreen({ children }: { children?: ReactNode }) {
         <Button kind="outline" label={isPlayer ? t.toBusiness : t.toPlayer} onPress={() => setMode(isPlayer ? "business" : "player")} />
         <Button kind="plain" label={t.language} onPress={() => setLang(lang === "ar" ? "en" : "ar")} />
         <Button kind="plain" label={t.privacy} onPress={() => openBrowserAsync(`${siteUrl}/privacy`)} />
+        {isPlayer && adChoices && <Button kind="plain" label={t.adChoices} onPress={() => { changeAdChoices().catch(() => {}); }} />}
         <Button kind="plain" label={t.logout} onPress={() => supabase.auth.signOut({ scope: "local" })} />
       </Card>
       <Card>

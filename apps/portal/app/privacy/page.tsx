@@ -21,7 +21,7 @@ const policy: Record<Lang, { title: string; note: string; link: string; sections
         "Technical data: our hosting services record IP addresses and basic device details to run the service and stop abuse.",
       ] },
       { title: "What we do not collect", text: "We do not ask for your precise location, contacts, photos or payment card. A business can use the camera to scan coupon codes. The app reads the code on the phone and does not save or send the picture." },
-      { title: "Video ads", text: "Video ads are optional and come from Google AdMob. When you use them, Google collects your IP address (which can show your general area), your device's advertising ID, how you use the ad, and diagnostic data. Google uses this to show and measure ads and to prevent fraud. We send Google your account's random ID so that your points reach you. You can reset or delete the advertising ID in your phone's settings." },
+      { title: "Video ads", text: "Video ads are optional and come from Google AdMob. When you use them, Google collects your IP address (which can show your general area), your device's advertising ID, how you use the ad, and diagnostic data. Google uses this to show and measure ads and to prevent fraud. We send Google your account's random ID so that your points reach you. When you open the Account page, the app also asks Google whether the law where you are gives you ad privacy choices. You can reset or delete the advertising ID in your phone's settings." },
       { title: "How we use your data", text: "We use it to run your account, give points and coupons, show businesses their sales, answer you, and prevent cheating. We do not sell your personal data." },
       { title: "Who receives it", points: [
         "Partner shops see the coupon you show them and their own sales totals. We do not give them your name, email address or phone number.",
@@ -48,7 +48,7 @@ const policy: Record<Lang, { title: string; note: string; link: string; sections
         "بيانات تقنية: تسجّل خدمات الاستضافة عناوين IP ومعلومات أساسية عن الجهاز لتشغيل الخدمة ومنع إساءة الاستخدام.",
       ] },
       { title: "ما الذي لا نجمعه", text: "لا نطلب موقعك الدقيق ولا جهات اتصالك ولا صورك ولا بطاقة الدفع. يستطيع المتجر استخدام الكاميرا لمسح رموز القسائم. يقرأ التطبيق الرمز على الهاتف ولا يحفظ الصورة ولا يرسلها." },
-      { title: "إعلانات الفيديو", text: "إعلانات الفيديو اختيارية ومصدرها Google AdMob. عند استخدامها تجمع Google عنوان IP (وقد يدل على منطقتك العامة) ومعرّف الإعلانات في جهازك وكيفية تفاعلك مع الإعلان وبيانات تشخيصية. تستخدم Google ذلك لعرض الإعلانات وقياسها ومنع الاحتيال. ونرسل إلى Google المعرّف العشوائي لحسابك كي تصل نقاطك إليك. يمكنك إعادة تعيين معرّف الإعلانات أو حذفه من إعدادات هاتفك." },
+      { title: "إعلانات الفيديو", text: "إعلانات الفيديو اختيارية ومصدرها Google AdMob. عند استخدامها تجمع Google عنوان IP (وقد يدل على منطقتك العامة) ومعرّف الإعلانات في جهازك وكيفية تفاعلك مع الإعلان وبيانات تشخيصية. تستخدم Google ذلك لعرض الإعلانات وقياسها ومنع الاحتيال. ونرسل إلى Google المعرّف العشوائي لحسابك كي تصل نقاطك إليك. وعند فتح صفحة الحساب يسأل التطبيق Google أيضًا إن كان القانون في مكانك يمنحك خيارات خصوصية للإعلانات. يمكنك إعادة تعيين معرّف الإعلانات أو حذفه من إعدادات هاتفك." },
       { title: "كيف نستخدم بياناتك", text: "نستخدمها لتشغيل حسابك ومنح النقاط والقسائم وإظهار المبيعات للمتاجر والرد عليك ومنع الغش. لا نبيع بياناتك الشخصية." },
       { title: "من يحصل عليها", points: [
         "ترى المتاجر الشريكة القسيمة التي تعرضها عليها ومجموع مبيعاتها فقط. لا نعطيها اسمك ولا بريدك الإلكتروني ولا رقم هاتفك.",
