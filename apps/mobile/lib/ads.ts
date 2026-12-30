@@ -3,6 +3,14 @@ export type AdResult = "earned" | "closed" | "no_ad";
 
 export const adsAvailable: boolean = false;
 
+export async function canShowAds(): Promise<boolean> {
+  return false;
+}
+
+export function bannerUnit(_testUnit: string): string | null {
+  return null;
+}
+
 export async function needsAdChoices(): Promise<boolean> {
   return false;
 }

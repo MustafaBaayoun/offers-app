@@ -1,6 +1,7 @@
 import { errorText, offerTitle } from "@offers/shared";
 import { useRouter } from "expo-router";
 import { ActivityIndicator, FlatList, Text, View } from "react-native";
+import { AdBanner } from "../../lib/AdBanner";
 import { useApp } from "../../lib/session";
 import { supabase } from "../../lib/supabase";
 import { Button, Card, Txt, colors, formatDay, styles } from "../../lib/ui";
@@ -30,6 +31,7 @@ export default function Coupons() {
       data={items ?? []} keyExtractor={(coupon) => coupon.id} refreshing={refreshing} onRefresh={refresh}
       ListHeaderComponent={failed ? <Txt error>{errorText({}, lang)}</Txt> : undefined}
       ListEmptyComponent={failed ? undefined : <Txt muted>{t.noCoupons}</Txt>}
+      ListFooterComponent={<AdBanner />}
       renderItem={({ item }) => {
         const usable = item.status === "active" && new Date(item.expires_at) > new Date();
         return (
