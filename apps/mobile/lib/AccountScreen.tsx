@@ -1,7 +1,5 @@
 import { errorText, siteUrl } from "@offers/shared";
 import { openBrowserAsync } from "expo-web-browser";
-import { useState, type ReactNode } from "react";
-import { errorText } from "@offers/shared";
 import { useEffect, useState, type ReactNode } from "react";
 import { ScrollView } from "react-native";
 import { changeAdChoices, needsAdChoices } from "./ads";
