@@ -4,6 +4,14 @@ import type { ConfigContext, ExpoConfig } from "expo/config";
 const TEST_ANDROID_APP = "ca-app-pub-3940256099942544~3347511713";
 const TEST_IOS_APP = "ca-app-pub-3940256099942544~1458002511";
 
+// With only one of the two ids, the app would ask for real ads as the wrong app, or show test ads to players.
+for (const [app, unit] of [
+  ["ADMOB_ANDROID_APP_ID", "EXPO_PUBLIC_ADMOB_REWARDED_ANDROID"],
+  ["ADMOB_IOS_APP_ID", "EXPO_PUBLIC_ADMOB_REWARDED_IOS"],
+]) {
+  if (!process.env[app] !== !process.env[unit]) throw new Error(`Set both ${app} and ${unit}, or neither.`);
+}
+
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: config.name!,

@@ -15,6 +15,24 @@ async function prepare(): Promise<boolean> {
   return canRequestAds;
 }
 
+/** Whether the law where the player lives requires a way to change their ad choices later. */
+export async function needsAdChoices(): Promise<boolean> {
+  if (!adsAvailable) return false;
+  try {
+    const { AdsConsent, AdsConsentPrivacyOptionsRequirementStatus } = await import("react-native-google-mobile-ads");
+    const info = await AdsConsent.requestInfoUpdate();
+    return info.privacyOptionsRequirementStatus === AdsConsentPrivacyOptionsRequirementStatus.REQUIRED;
+  } catch {
+    return false;
+  }
+}
+
+export async function changeAdChoices(): Promise<void> {
+  const { AdsConsent } = await import("react-native-google-mobile-ads");
+  await AdsConsent.showPrivacyOptionsForm();
+  ready = null; // The next ad follows the new choice.
+}
+
 /** Loads and shows one ad. Points are added by the server after Google confirms the ad, never by this code. */
 export async function watchAd(playerId: string): Promise<AdResult> {
   if (!adsAvailable) return "no_ad";

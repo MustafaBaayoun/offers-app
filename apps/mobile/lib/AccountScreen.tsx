@@ -1,6 +1,7 @@
 import { errorText } from "@offers/shared";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { ScrollView } from "react-native";
+import { changeAdChoices, needsAdChoices } from "./ads";
 import { useApp } from "./session";
 import { supabase } from "./supabase";
 import { Button, Card, Txt, styles } from "./ui";
@@ -12,6 +13,10 @@ export function AccountScreen({ children }: { children?: ReactNode }) {
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+
+  const [adChoices, setAdChoices] = useState(false);
+
+  useEffect(() => { if (isPlayer) needsAdChoices().then(setAdChoices); }, [isPlayer]);
 
   const remove = async () => {
     setBusy(true);
@@ -28,6 +33,7 @@ export function AccountScreen({ children }: { children?: ReactNode }) {
         <Txt>{session?.user.email || (session?.user.phone && `\u2066+${session.user.phone}\u2069`)}</Txt>
         <Button kind="outline" label={isPlayer ? t.toBusiness : t.toPlayer} onPress={() => setMode(isPlayer ? "business" : "player")} />
         <Button kind="plain" label={t.language} onPress={() => setLang(lang === "ar" ? "en" : "ar")} />
+        {isPlayer && adChoices && <Button kind="plain" label={t.adChoices} onPress={() => { changeAdChoices().catch(() => {}); }} />}
         <Button kind="plain" label={t.logout} onPress={() => supabase.auth.signOut({ scope: "local" })} />
       </Card>
       <Card>
