@@ -54,17 +54,16 @@ A finished game round of at least 20 seconds gives 2 points, up to 10 rounds a d
 
 Players choose to watch a video ad and earn a fixed number of points. Google confirms each finished ad to the `ad-reward` function, which adds the points, so the phone never grants them itself. The rate and daily limit are in the `points_settings` table. Offers that cost points can give up to 25% off.
 
-Without the values below, the app shows Google's test ads, which earn no points.
+The Android app id and ad unit are in `apps/mobile/app.config.ts` and `apps/mobile/lib/ads.native.ts`. Builds show Google's test ads, which earn no points, unless you build with `EXPO_PUBLIC_REAL_ADS=yes`. Set it for every Google Play build.
 
-1. In [AdMob](https://admob.google.com), add the Android and iOS apps and create a rewarded ad unit for each.
-2. Put the app ids and ad unit ids in `apps/mobile/.env.local`, as shown in `.env.example`.
-3. Set the accepted ad units, using only the number after the `/` in each id: `npx supabase secrets set ADMOB_AD_UNITS=1234567890,0987654321`.
-4. Run `npx supabase functions deploy ad-reward`.
-5. In each ad unit's settings, turn on server-side verification with the URL `https://<project>.supabase.co/functions/v1/ad-reward`.
+These settings are in [AdMob](https://admob.google.com):
 
-6. Save the line that AdMob shows under Apps, app-ads.txt as `apps/portal/public/app-ads.txt`, and enter the portal's address as the developer website in Google Play. New apps get few ads until AdMob has [checked this file](https://support.google.com/admob/answer/14538460).
-7. In AdMob, open Privacy & messaging and publish a European regulations message. Players it applies to then see "Ad privacy choices" under Account.
-8. Add your own phones under Settings, Test devices, before you open a build with real ads. Watching your own real ads can get the AdMob account closed.
+1. In the ad unit's advanced settings, turn on server-side verification with the URL `https://<project>.supabase.co/functions/v1/ad-reward`. After changing that function, run `npx supabase functions deploy ad-reward`.
+2. Under Settings, Test devices, add your own phones before you open a build with real ads. Watching your own real ads can get the AdMob account closed.
+3. Under Privacy & messaging, publish a European regulations message. Players it applies to then see "Ad privacy choices" under Account.
+4. Once the app is on Google Play, link it to the store listing. The listing's developer website must be the portal's address, where AdMob checks `apps/portal/public/app-ads.txt`. New apps get few ads until AdMob has [checked this file](https://support.google.com/admob/answer/14538460).
+
+For iOS, add the app and a rewarded ad unit in AdMob, put their ids in `apps/mobile/.env.local`, and set both ad unit numbers on the server: `npx supabase secrets set ADMOB_AD_UNITS=9387160454,<ios unit>`.
 
 Ads need a development or release build of the app. They do not run in Expo Go or on the web.
 

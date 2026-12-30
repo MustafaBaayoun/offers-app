@@ -5,6 +5,10 @@ import type { AdResult } from "./ads";
 // Expo Go does not contain the ads code, so ads need a development or store build.
 export const adsAvailable: boolean = Constants.executionEnvironment !== ExecutionEnvironment.StoreClient;
 
+// Only store builds, and test phones registered in AdMob, should use real ads: watching your own can close the account.
+const realAds = !__DEV__ && process.env.EXPO_PUBLIC_REAL_ADS === "yes";
+const ANDROID_UNIT = "ca-app-pub-7024550041965623/9387160454";
+
 let ready: Promise<boolean> | null = null;
 
 /** Asks for ad consent where the law needs it, then starts the ads code. Runs once, on the first ad. */
@@ -50,8 +54,8 @@ export async function watchAd(playerId: string): Promise<AdResult> {
   const { AdEventType, RewardedAd, RewardedAdEventType, TestIds } = await import("react-native-google-mobile-ads");
   const unit = Platform.OS === "ios"
     ? process.env.EXPO_PUBLIC_ADMOB_REWARDED_IOS
-    : process.env.EXPO_PUBLIC_ADMOB_REWARDED_ANDROID;
-  const ad = RewardedAd.createForAdRequest(unit && !__DEV__ ? unit : TestIds.REWARDED, {
+    : ANDROID_UNIT;
+  const ad = RewardedAd.createForAdRequest(unit && realAds ? unit : TestIds.REWARDED, {
     serverSideVerificationOptions: { userId: playerId },
   });
 
