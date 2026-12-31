@@ -73,9 +73,14 @@ Ads need a development or release build of the app. They do not run in Expo Go o
 
 Each player gets an offer's coupon once, and the daily limits count per person. To keep that true after someone deletes an account and signs up again, `claimed_before` and `daily_use` store a scrambled form of the email or phone number (`account_keys`). Spellings that reach the same inbox, such as `name+1@gmail.com`, count as one address. Do not change the row in `account_key_secret`, or old accounts are no longer recognised.
 
+### Many accounts
+
+- **Accounts per phone:** two accounts can get coupons on one phone (`accounts_per_device` in `points_settings`). The app sends the phone's id with each claim. A modified app could send a false one.
+- **Phone number:** once switched on, a player confirms a mobile number before the first coupon. Turn on the phone login first (see "Google and phone login"), then run `update points_settings set phone_required = true;` in the SQL editor. If phone login is off while this is on, players without a confirmed number cannot get coupons.
+
 ## Offers and coupons
 
-A business sets each offer's discount, last day and number of uses (the total across all players) on the Offers page, and can edit them at any time. Coupons that players already have keep their old discount and last day.
+A business sets each offer's discount, last day and number of uses (the total across all players, always required) on the Offers page, and can edit them at any time. Coupons that players already have keep their old discount and last day.
 
 Admins can do the same for any business: open `/admin` and press "Offers" next to it. Offers added by an admin need no plan and do not count towards the plan's live offers.
 

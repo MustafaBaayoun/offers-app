@@ -1,4 +1,4 @@
-import { beirutDay, errorText, periodLabel, periods, readOffer, type OfferInput } from "@offers/shared";
+import { defaultUses, beirutDay, errorText, periodLabel, periods, readOffer, type OfferInput } from "@offers/shared";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView } from "react-native";
@@ -8,7 +8,7 @@ import { useApp } from "../../lib/session";
 import { supabase } from "../../lib/supabase";
 import { Button, Card, Choice, Field, Txt, styles } from "../../lib/ui";
 
-const empty: OfferInput = { title_en: "", title_ar: "", percent: "", points: "0", limit: "", lastDay: "", period: "seasonal" };
+const empty: OfferInput = { title_en: "", title_ar: "", percent: "", points: "0", limit: String(defaultUses), lastDay: "", period: "seasonal" };
 
 /** Adds an offer, or edits the one whose id is in the address. */
 export default function OfferScreen() {
@@ -29,7 +29,7 @@ export default function OfferScreen() {
         if (failure) return setError(errorText({}, lang));
         setInput({
           title_en: data.title_en, title_ar: data.title_ar, percent: String(data.percent_off), points: String(data.points_price),
-          limit: data.max_claims === null ? "" : String(data.max_claims), lastDay: beirutDay(new Date(data.ends_at)), period: data.period,
+          limit: String(data.max_claims), lastDay: beirutDay(new Date(data.ends_at)), period: data.period,
         });
       });
     // Loads once: changing the language must not undo what was typed.

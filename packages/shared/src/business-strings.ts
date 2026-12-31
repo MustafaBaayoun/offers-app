@@ -16,8 +16,8 @@ const en = {
   discounts: "Discounts given", byOffer: "By offer", offer: "Offer", noOffers: "No offers yet.",
   salesNote: "Counts only bills entered when a coupon is redeemed.",
   newOffer: "New offer", titleEn: "Title in English", titleAr: "Title in Arabic", oneTitle: "Fill in at least one title.",
-  percent: "Discount %", period: "Coupon type (one per player)", ends: "Last day", limit: "Number of uses (optional)",
-  limitHelp: "Number of uses is how many players can get this coupon in total. Leave it empty for no limit.", uses: "Uses", usedUp: "Used up", edit: "Edit", editOffer: "Edit offer", pastDay: "The last day cannot be in the past.",
+  percent: "Discount %", period: "Coupon type (one per player)", ends: "Last day", limit: "Number of uses",
+  limitHelp: "Number of uses is how many players can get this coupon in total.", uses: "Uses", usedUp: "Used up", edit: "Edit", editOffer: "Edit offer", pastDay: "The last day cannot be in the past.",
   editHelp: "Coupons that players already have keep their old discount and last day.", addedByUs: "Added by the app team", backToAdmin: "Back to Admin",
   adminOffersHelp: "Offers you add here go live without a plan. The business can see, edit and pause them.",
   pointsPrice: "Price in points", pointsHelp: "A price of 0 points means free. Offers that cost points can give up to 25% off.", free: "Free",
@@ -37,7 +37,7 @@ const en = {
   requested: "Waiting for payment", requestedHelp: "We will call you to arrange payment. You can choose another plan until then.", cancelRequest: "Cancel request",
   businesses: "Businesses", date: "Date", saveDraft: "Save as draft", planRequests: "Plan requests", noRequests: "No plan requests.", plan: "Plan", price: "Price", requestedOn: "Requested",
   confirmPaid: "Confirm payment", decline: "Decline", byWeek: "By week", week: "Week starting", bestOffers: "Growth and Pro also show weekly sales and your best offers.",
-  badPercent: "Enter a discount from 1 to 100.", badLimit: "Enter a number of uses from 1 to 1,000,000, or leave it empty.",
+  badPercent: "Enter a discount from 1 to 100.", badLimit: "Enter a number of uses from 1 to 1,000,000.",
   badPoints: "Enter a price in points from 0 to 1,000,000.", badDay: "Enter the last day like 2027-01-31.",
 };
 export type BusinessStrings = typeof en;
@@ -57,8 +57,8 @@ const ar: BusinessStrings = {
   discounts: "الخصومات الممنوحة", byOffer: "حسب العرض", offer: "العرض", noOffers: "لا توجد عروض بعد.",
   salesNote: "تشمل فقط الفواتير المُدخلة عند صرف القسائم.",
   newOffer: "عرض جديد", titleEn: "العنوان بالإنجليزية", titleAr: "العنوان بالعربية", oneTitle: "املأ عنوانًا واحدًا على الأقل.",
-  percent: "نسبة الخصم %", period: "نوع القسيمة (واحدة لكل لاعب)", ends: "آخر يوم", limit: "عدد الاستخدامات (اختياري)",
-  limitHelp: "عدد الاستخدامات هو مجموع اللاعبين الذين يمكنهم الحصول على هذه القسيمة. اتركه فارغًا إذا لم يكن هناك حد.", uses: "الاستخدامات", usedUp: "نفدت", edit: "تعديل", editOffer: "تعديل العرض", pastDay: "لا يمكن أن يكون آخر يوم في الماضي.",
+  percent: "نسبة الخصم %", period: "نوع القسيمة (واحدة لكل لاعب)", ends: "آخر يوم", limit: "عدد الاستخدامات",
+  limitHelp: "عدد الاستخدامات هو مجموع اللاعبين الذين يمكنهم الحصول على هذه القسيمة.", uses: "الاستخدامات", usedUp: "نفدت", edit: "تعديل", editOffer: "تعديل العرض", pastDay: "لا يمكن أن يكون آخر يوم في الماضي.",
   editHelp: "القسائم التي حصل عليها اللاعبون تحتفظ بخصمها وآخر يوم لها.", addedByUs: "أضافه فريق التطبيق", backToAdmin: "العودة إلى الإدارة",
   adminOffersHelp: "العروض التي تضيفها هنا تُنشر بلا اشتراك. يستطيع المتجر رؤيتها وتعديلها وإيقافها.",
   pointsPrice: "السعر بالنقاط", pointsHelp: "السعر 0 نقطة يعني مجانًا. العروض التي تكلف نقاطًا يمكن أن تمنح خصمًا حتى 25%.", free: "مجانًا",
@@ -78,7 +78,7 @@ const ar: BusinessStrings = {
   requested: "بانتظار الدفع", requestedHelp: "سنتصل بك لترتيب الدفع. يمكنك اختيار اشتراك آخر حتى ذلك الحين.", cancelRequest: "إلغاء الطلب",
   businesses: "المتاجر", date: "التاريخ", saveDraft: "حفظ كمسودة", planRequests: "طلبات الاشتراك", noRequests: "لا توجد طلبات اشتراك.", plan: "الاشتراك", price: "السعر", requestedOn: "تاريخ الطلب",
   confirmPaid: "تأكيد الدفع", decline: "رفض", byWeek: "حسب الأسبوع", week: "أسبوع يبدأ في", bestOffers: "يعرض اشتراكا Growth وPro أيضًا المبيعات الأسبوعية وأفضل عروضك.",
-  badPercent: "أدخل خصمًا من 1 إلى 100.", badLimit: "أدخل عدد استخدامات من 1 إلى 1,000,000، أو اتركه فارغًا.",
+  badPercent: "أدخل خصمًا من 1 إلى 100.", badLimit: "أدخل عدد استخدامات من 1 إلى 1,000,000.",
   badPoints: "أدخل سعرًا من 0 إلى 1,000,000 نقطة.", badDay: "اكتب آخر يوم بهذا الشكل: 2027-01-31.",
 };
 

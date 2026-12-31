@@ -25,6 +25,7 @@ function Screens() {
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="coupon/[id]" options={{ title: t.coupons }} />
           <Stack.Screen name="points" options={{ title: t.pointsHistory }} />
+          <Stack.Screen name="phone" options={{ title: t.addPhone }} />
           <Stack.Screen name="game/bird" />
           <Stack.Screen name="game/road" />
           <Stack.Screen name="game/tower" />

@@ -15,7 +15,7 @@ const steps: Record<Lang, { title: string; note: string; sections: Section[] }> 
       { title: "What is deleted", points: [
         "Deleted: your name, email address, phone number, birth date, points, points history and game rounds.",
         "Kept without any link to you: the coupons you claimed, and the total, discount and time of coupons that shops redeemed, because those shops need their sales records.",
-        "Kept in scrambled form: your email address or phone number, with the offers you claimed and the ads and game rounds of the last day you used them. It only stops the same coupon or daily limit from being used twice.",
+        "Kept in scrambled form: your email address or phone number and your phone's ID, with the offers you claimed and the ads and game rounds of the last day you used them. It only stops the same coupon or daily limit from being used twice, and limits accounts per phone.",
         "Backups and technical logs are removed later, on our providers' normal schedule.",
       ] },
       { title: "Contact", text: "Send your request to:" },
@@ -30,7 +30,7 @@ const steps: Record<Lang, { title: string; note: string; sections: Section[] }> 
       { title: "ما الذي يُحذف", points: [
         "يُحذف: اسمك وبريدك الإلكتروني ورقم هاتفك وتاريخ ميلادك ونقاطك وسجل النقاط وجولات اللعب.",
         "يبقى من دون أي ربط بك: القسائم التي حصلت عليها، وقيمة القسائم التي صرفتها المتاجر وخصمها ووقتها، لأن المتاجر تحتاج إلى سجلات مبيعاتها.",
-        "يبقى بصيغة مشفّرة: بريدك الإلكتروني أو رقم هاتفك، مع العروض التي حصلت عليها وإعلانات وجولات آخر يوم استخدمتها فيه. الغرض الوحيد منع استعمال القسيمة نفسها أو الحد اليومي مرتين.",
+        "يبقى بصيغة مشفّرة: بريدك الإلكتروني أو رقم هاتفك ومعرّف جهازك، مع العروض التي حصلت عليها وإعلانات وجولات آخر يوم استخدمتها فيه. الغرض الوحيد منع استعمال القسيمة نفسها أو الحد اليومي مرتين، والحد من عدد الحسابات على الهاتف الواحد.",
         "تُزال النسخ الاحتياطية والسجلات التقنية لاحقًا وفق المواعيد المعتادة لمزوّدي خدماتنا.",
       ] },
       { title: "التواصل", text: "أرسل طلبك إلى:" },

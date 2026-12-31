@@ -20,3 +20,6 @@ language sql security definer as $$
   insert into public.business_subscriptions (business_id, plan, price_usd, starts_at, ends_at)
   values (p_business_id, p_plan, 0, now(), now() + interval '1 month');
 $$;
+
+-- Tests use one phone for all players. many_accounts.sql tests the real limit.
+update public.points_settings set accounts_per_device = 100;

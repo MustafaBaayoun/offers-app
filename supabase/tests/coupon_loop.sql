@@ -27,7 +27,7 @@ select id as single from offers where title_en = 'Last one' \gset
 
 set request.jwt.claim.sub = :player;
 select pg_temp.expect((select count(*) = 0 from offers), 'offers of a pending business are hidden');
-select pg_temp.expect_error(format('select claim_offer(%L)', :'daily'), 'offer_unavailable');
+select pg_temp.expect_error(format('select claim_offer(%L, ''test-phone'')', :'daily'), 'offer_unavailable');
 select pg_temp.expect_error(format('select set_business_status(%L, ''approved'')', :'biz'), 'not_allowed');
 select pg_temp.expect_error('select * from admins', 'permission denied');
 select pg_temp.expect_error($$insert into coupons (offer_id) values (gen_random_uuid())$$, 'permission denied');
@@ -36,15 +36,15 @@ set request.jwt.claim.sub = :admin;
 select set_business_status(:'biz', 'approved');
 
 set request.jwt.claim.sub = :minor;
-select pg_temp.expect_error(format('select claim_offer(%L)', :'daily'), 'must_be_18');
+select pg_temp.expect_error(format('select claim_offer(%L, ''test-phone'')', :'daily'), 'must_be_18');
 set request.jwt.claim.sub = :admin;
-select pg_temp.expect_error(format('select claim_offer(%L)', :'daily'), 'must_be_18');
+select pg_temp.expect_error(format('select claim_offer(%L, ''test-phone'')', :'daily'), 'must_be_18');
 
 -- Claim once, and never past the limit.
 set request.jwt.claim.sub = :player;
-select claim_offer(:'daily') as coupon \gset
-select pg_temp.expect_error(format('select claim_offer(%L)', :'daily'), 'already_claimed');
-select claim_offer(:'single');
+select claim_offer(:'daily', 'test-phone') as coupon \gset
+select pg_temp.expect_error(format('select claim_offer(%L, ''test-phone'')', :'daily'), 'already_claimed');
+select claim_offer(:'single', 'test-phone');
 select pg_temp.expect(
   (select expires_at = (date_trunc('day', now() at time zone 'Asia/Beirut') + interval '1 day') at time zone 'Asia/Beirut'
    from coupons where id = :'coupon'), 'daily coupon ends at midnight in Beirut');
@@ -58,7 +58,7 @@ set role authenticated;
 -- Another business cannot see or use the code.
 set request.jwt.claim.sub = :rival;
 select create_business('Rival', 'Cafe', 'Tripoli', '') as rivalbiz \gset
-select pg_temp.expect_error(format('select claim_offer(%L)', :'single'), 'offer_sold_out');
+select pg_temp.expect_error(format('select claim_offer(%L, ''test-phone'')', :'single'), 'offer_sold_out');
 select pg_temp.expect((select count(*) = 0 from coupons), 'coupons are private');
 select pg_temp.expect_error(format('select check_coupon(%L)', :'code'), 'code_invalid');
 select pg_temp.expect_error(format('select redeem_coupon(%L, 10, ''USD'')', :'code'), 'code_invalid');
@@ -87,9 +87,9 @@ reset role;
 update coupons set period_key = '2020-01-01', expires_at = now() - interval '1 day' where id = :'coupon';
 set role authenticated;
 set request.jwt.claim.sub = :player;
-select pg_temp.expect_error(format('select claim_offer(%L)', :'daily'), 'already_claimed');
+select pg_temp.expect_error(format('select claim_offer(%L, ''test-phone'')', :'daily'), 'already_claimed');
 set request.jwt.claim.sub = :rival;
-select pg_temp.expect(claim_offer(:'daily') is not null, 'another player gets the coupon');
+select pg_temp.expect(claim_offer(:'daily', 'test-phone') is not null, 'another player gets the coupon');
 
 -- An expired code stops working.
 set request.jwt.claim.sub = :player;
@@ -110,4 +110,4 @@ select pg_temp.expect((select sum(redeemed) = 1 from offer_stats(:'biz', now() -
 reset role;
 set role anon;
 select pg_temp.expect_error('select * from offers', 'permission denied');
-select pg_temp.expect_error(format('select claim_offer(%L)', :'daily'), 'permission denied');
+select pg_temp.expect_error(format('select claim_offer(%L, ''test-phone'')', :'daily'), 'permission denied');

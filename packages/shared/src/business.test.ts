@@ -2,16 +2,16 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { beirutDay, beirutTime, businessStrings, isRealDate, offerState, pickActivePlan, readOffer, salesCsv } from "./index.ts";
 
-const offer = { title_en: " Coffee ", title_ar: "", percent: "20", points: "0", limit: "", lastDay: "2027-01-31", period: "daily" as const };
+const offer = { title_en: " Coffee ", title_ar: "", percent: "20", points: "0", limit: "50", lastDay: "2027-01-31", period: "daily" as const };
 const error = (change: Partial<typeof offer>) => {
   const result = readOffer({ ...offer, ...change }, "2027-01-01");
   return "error" in result ? result.error : null;
 };
 
-test("a good offer is read, and an empty limit means no limit", () => {
+test("a good offer is read, with its limit", () => {
   assert.deepEqual(readOffer(offer, "2027-01-31"), {
     values: {
-      title_en: "Coffee", title_ar: "", period: "daily", percent_off: 20, points_price: 0, max_claims: null,
+      title_en: "Coffee", title_ar: "", period: "daily", percent_off: 20, points_price: 0, max_claims: 50,
       ends_at: "2027-01-31 23:59:59 Asia/Beirut",
     },
   });
@@ -20,7 +20,7 @@ test("a good offer is read, and an empty limit means no limit", () => {
 test("each mistake in an offer gets its own message", () => {
   assert.equal(error({ title_en: " " }), "oneTitle");
   for (const percent of ["", "0", "101", "12.5", "x"]) assert.equal(error({ percent }), "badPercent");
-  for (const limit of ["0", "-1", "1.5"]) assert.equal(error({ limit }), "badLimit");
+  for (const limit of ["", "0", "-1", "1.5"]) assert.equal(error({ limit }), "badLimit");
   assert.equal(error({ points: "" }), "badPoints");
   assert.equal(error({ lastDay: "31-01-2027" }), "badDay");
   assert.equal(error({ lastDay: "2026-12-31" }), "pastDay");

@@ -3,6 +3,7 @@ import { useRouter } from "expo-router";
 import { useState } from "react";
 import { ActivityIndicator, FlatList, Text, View } from "react-native";
 import { AdBanner } from "../../lib/AdBanner";
+import { deviceId } from "../../lib/device";
 import { PointsCard } from "../../lib/PointsCard";
 import { usePoints } from "../../lib/points";
 import { useApp } from "../../lib/session";
@@ -36,9 +37,10 @@ export default function Offers() {
   const claim = async ({ id, points_price }: Offer) => {
     setBusy(id);
     setProblem(null);
-    const { data, error } = await supabase.rpc("claim_offer", { p_offer_id: id });
+    const { data, error } = await supabase.rpc("claim_offer", { p_offer_id: id, p_device: await deviceId().catch(() => null) });
     setBusy(null);
-    if (error) setProblem({ id, text: errorText(error, lang) });
+    if (error?.message === "phone_needed") router.push("/phone");
+    else if (error) setProblem({ id, text: errorText(error, lang) });
     else router.push({ pathname: "/coupon/[id]", params: { id: data as string, spent: points_price } });
   };
 
