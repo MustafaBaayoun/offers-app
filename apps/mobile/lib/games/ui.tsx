@@ -134,6 +134,7 @@ export function GameFrame({ name, phase, score, bonus, comboLeft, help, stage, w
               )}
               {phase === "over" && earned?.result === "too_short" && <Txt muted>{t.roundTooShort}</Txt>}
               {phase === "over" && earned?.result === "daily_limit" && <Txt muted>{t.roundsDone}</Txt>}
+              {phase === "over" && earned?.result === "ad_needed" && <Txt muted>{t.adNeeded}</Txt>}
               {phase === "over" && bonus.longest > 0 && <Txt>{t.longestCombo}: {bonus.longest}</Txt>}
               {phase === "over" && bonus.extra > 0 && <Txt>{t.comboBonus}: {bonus.extra}</Txt>}
               <Txt muted>{help}</Txt>

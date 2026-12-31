@@ -3,15 +3,16 @@ import { useCallback, useState } from "react";
 import { ScrollView, View } from "react-native";
 import { AdBanner } from "../../lib/AdBanner";
 import { GAMES, loadBest, type GameName } from "../../lib/games/ui";
+import { PointsCard } from "../../lib/PointsCard";
 import { usePoints } from "../../lib/points";
 import { useApp } from "../../lib/session";
 import { gameIcons } from "../../lib/tabIcons";
-import { Button, Hero, HeroText, Txt, colors, styles } from "../../lib/ui";
+import { Button, Txt, colors, styles } from "../../lib/ui";
 
 export default function Games() {
   const { t } = useApp();
   const router = useRouter();
-  const { points } = usePoints();
+  const { points, reload } = usePoints();
   const [best, setBest] = useState<Partial<Record<GameName, number>>>({});
 
   useFocusEffect(useCallback(() => {
@@ -28,11 +29,7 @@ export default function Games() {
   ] as const;
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
-      {points && (
-        <Hero label={t.yourPoints} value={String(points.balance)}>
-          <HeroText>{points.rounds_left > 0 ? t.roundOffer(points.points_per_round, points.round_seconds, points.rounds_left) : t.roundsDone}</HeroText>
-        </Hero>
-      )}
+      {points && <PointsCard points={points} reload={reload} games />}
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 12 }}>
         {games.map((game) => {
           const Icon = gameIcons[game.name];

@@ -51,11 +51,14 @@ test("the higher plan counts, with the renewals already paid for", () => {
 });
 
 test("an offer shows as ended or used up before its saved status", () => {
-  const live = { status: "live" as const, ends_at: "2027-01-31T21:59:59Z", max_claims: 5 };
+  const live = { status: "live" as const, ends_at: "2027-01-31T21:59:59Z", max_claims: 5, in_plan: true };
   assert.equal(offerState(live, 4, new Date("2027-01-01")), "live");
   assert.equal(offerState(live, 5, new Date("2027-01-01")), "usedUp");
   assert.equal(offerState({ ...live, status: "paused" }, 5, new Date("2027-01-01")), "paused");
   assert.equal(offerState(live, 5, new Date("2027-02-01")), "ended");
+  assert.equal(offerState({ ...live, in_plan: false }, 5, new Date("2027-01-01")), "hidden");
+  assert.equal(offerState({ ...live, in_plan: false, status: "draft" }, 0, new Date("2027-01-01")), "draft");
+  assert.equal(offerState({ ...live, in_plan: false }, 0, new Date("2027-02-01")), "ended");
 });
 
 test("the spreadsheet quotes values and never runs a title as a formula", () => {

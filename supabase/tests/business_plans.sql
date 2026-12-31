@@ -70,12 +70,12 @@ set request.jwt.claim.sub = :rival;
 select pg_temp.expect_error(format('select * from weekly_sales(%L)', :'biz'), 'not_allowed');
 select pg_temp.expect_error(format('select * from export_redemptions(%L)', :'biz'), 'not_allowed');
 
--- When every paid month is over, live offers stay but cannot be extended or resumed.
+-- When every paid month is over, live offers keep their status, hidden from players, but cannot be extended or resumed.
 reset role;
 update business_subscriptions set starts_at = now() - interval '2 months', ends_at = now() - interval '1 day';
 set role authenticated;
 set request.jwt.claim.sub = :owner;
-select pg_temp.expect((select count(*) = 3 from offers where status = 'live'), 'live offers stay');
+select pg_temp.expect((select count(*) = 3 from offers where status = 'live'), 'live offers keep their status');
 select pg_temp.expect_error(format('update offers set ends_at = now() + interval ''90 days'' where id = %L', :'first'), 'plan_required');
 update offers set status = 'paused' where id = :'first';
 select pg_temp.expect_error(format('update offers set status = ''live'' where id = %L', :'first'), 'plan_required');
