@@ -1,0 +1,12 @@
+# The website runs on Netlify's free plan, which allows business use.
+[build]
+  command = "pnpm --filter portal build"
+  publish = "apps/portal/.next"
+  # Every deploy uses up part of the free monthly allowance, so skip it when the website did not change.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- apps/portal packages package.json pnpm-lock.yaml netlify.toml"
+
+# Both values are public: every visitor's browser and the phone app get them too.
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_PUBLIC_SUPABASE_URL = "https://vabsaxlfyukeqhwzcyhc.supabase.co"
+  NEXT_PUBLIC_SUPABASE_KEY = "sb_publishable_HRPyi11_oRU-rKGKUxuHTg_wjeGqHG-"

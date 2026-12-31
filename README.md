@@ -100,6 +100,14 @@ cd android && ./gradlew bundleRelease \
   -Pandroid.injected.signing.key.password=...
 ```
 
+## Website hosting
+
+The portal runs on [Netlify](https://www.netlify.com), because its free plan [allows commercial projects](https://www.netlify.com/blog/introducing-netlify-free-plan/) and Vercel's does not. The settings are in `netlify.toml`, so a new Netlify project only needs this repository connected, with every setting left as it is.
+
+The free plan has no way to charge you, but it takes the website offline until the next month if you use up its 300 credits. Each deploy to the live site costs 15, so merge website changes together where you can. Changes outside the website are skipped, and previews of pull requests are free.
+
+If the website's address changes, update `siteUrl` in `packages/shared/src/index.ts`, the Site URL in Supabase under Authentication, URL Configuration, and the Google Play listing.
+
 ## Business plans
 
 A business needs a monthly plan to put offers live. It chooses one under Plans in the portal and pays you directly. An admin then presses "Confirm payment" at `/admin`, which starts one month. Plans do not renew by themselves.
