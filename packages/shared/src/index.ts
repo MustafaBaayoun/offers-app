@@ -6,7 +6,7 @@ export type Lang = "en" | "ar";
 /** Where the portal is online. The privacy policy and the account deletion page are there. */
 export const siteUrl = "https://offers-app-lake.vercel.app";
 /** The public address for privacy questions and account deletion. It must also be on the Google Play listing. */
-export const contactEmail = "";
+export const contactEmail = "perk.play.lb@gmail.com";
 export type Period = "daily" | "weekly" | "monthly" | "seasonal";
 export type Currency = "USD" | "LBP";
 export type BusinessStatus = "pending" | "approved" | "blocked";
