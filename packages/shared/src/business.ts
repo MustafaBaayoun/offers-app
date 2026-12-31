@@ -45,6 +45,9 @@ export function pickActivePlan(months: PlanMonth[], now: Date): ActivePlan | nul
   return { plan: active.plan, paidUntil: new Date(last.ends_at) };
 }
 
+/** The number of uses that a new offer starts with. A business can change it. */
+export const defaultUses = 500;
+
 /** What someone typed into the offer form. */
 export type OfferInput = {
   title_en: string; title_ar: string; percent: string; points: string; limit: string; lastDay: string; period: Period;
@@ -66,7 +69,7 @@ export function readOffer(input: OfferInput, today: string) {
   if (percent_off === null) return fail("badPercent");
   if (!isRealDate(input.lastDay)) return fail("badDay");
   if (input.lastDay < today) return fail("pastDay");
-  if (input.limit.trim() && max_claims === null) return fail("badLimit");
+  if (max_claims === null) return fail("badLimit");
   if (points_price === null) return fail("badPoints");
   if (points_price > 0 && percent_off > 25) return fail("pointsHelp");
   return {
@@ -83,13 +86,17 @@ export function isRealDate(value: string): boolean {
   return /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
 }
 
-export type OfferState = "live" | "paused" | "draft" | "ended" | "usedUp";
+export type OfferState = "live" | "paused" | "draft" | "ended" | "usedUp" | "hidden";
+
+/** Whether the business's plan has room for the offer. The database works it out as a column of offers. */
+export type InPlan = { in_plan: boolean };
 
 export function offerState(
-  offer: { status: "live" | "paused" | "draft"; ends_at: string; max_claims: number | null }, used: number, now: Date,
+  offer: { status: "live" | "paused" | "draft"; ends_at: string; max_claims: number } & InPlan, used: number, now: Date,
 ): OfferState {
   if (new Date(offer.ends_at) <= now) return "ended";
-  return offer.status === "live" && offer.max_claims !== null && used >= offer.max_claims ? "usedUp" : offer.status;
+  if (offer.status === "live" && !offer.in_plan) return "hidden";
+  return offer.status === "live" && used >= offer.max_claims ? "usedUp" : offer.status;
 }
 
 export type OfferStats = {

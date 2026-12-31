@@ -11,7 +11,7 @@ export async function OfferList({ businessId }: { businessId: string }) {
   const client = await supabase();
   const [offers, stats] = await Promise.all([
     client.from("offers")
-      .select("id, title_en, title_ar, percent_off, points_price, ends_at, max_claims, status, added_by_admin")
+      .select("id, title_en, title_ar, percent_off, points_price, ends_at, max_claims, status, added_by_admin, in_plan")
       .eq("business_id", businessId)
       .order("created_at", { ascending: false }),
     client.rpc("offer_stats", { p_business_id: businessId, p_since: "-infinity" }),
@@ -37,9 +37,9 @@ export async function OfferList({ businessId }: { businessId: string }) {
                 <td>{offerTitle(offer, lang)}{offer.added_by_admin && <small>{t.addedByUs}</small>}</td>
                 <td>{offer.percent_off}%</td>
                 <td>{offer.points_price || t.free}</td>
-                <td><bdi>{used} / {offer.max_claims ?? "∞"}</bdi></td>
+                <td><bdi>{used} / {offer.max_claims}</bdi></td>
                 <td><bdi>{dayFormat.format(new Date(offer.ends_at))}</bdi></td>
-                <td><span className={state === "live" ? "pill" : "pill quiet"}>{t[state]}</span></td>
+                <td><span className={state === "live" ? "pill" : "pill quiet"}>{t[state]}</span>{state === "hidden" && <small>{t.hiddenHelp}</small>}</td>
                 <td><Link href={`/offers/${offer.id}`}>{t.edit}</Link></td>
                 <td>
                   {state !== "ended" && (

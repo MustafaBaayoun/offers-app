@@ -23,7 +23,7 @@ select pg_temp.expect_error($$select grant_ad_reward('t1', auth.uid())$$, 'permi
 select pg_temp.expect_error($$insert into points_ledger (player_id, amount) values (auth.uid(), 100)$$, 'permission denied');
 select pg_temp.expect_error('update points_settings set points_per_ad = 1000', 'permission denied');
 select pg_temp.expect((select balance = 0 and points_per_ad = 10 and ads_left = 3 from my_points()), 'starts empty');
-select pg_temp.expect_error(format('select claim_offer(%L)', :'tea'), 'not_enough_points');
+select pg_temp.expect_error(format('select claim_offer(%L, ''test-phone'')', :'tea'), 'not_enough_points');
 
 -- A confirmation counts once, and only up to the daily limit.
 set role service_role;
@@ -41,8 +41,8 @@ select pg_temp.expect(grant_ad_reward('t6', :player) = 'granted', 'a new day');
 -- Claiming pays the price once.
 set role authenticated;
 select pg_temp.expect((select balance = 40 and ads_left = 2 from my_points()), 'balance after ads');
-select claim_offer(:'tea');
-select pg_temp.expect_error(format('select claim_offer(%L)', :'tea'), 'already_claimed');
+select claim_offer(:'tea', 'test-phone');
+select pg_temp.expect_error(format('select claim_offer(%L, ''test-phone'')', :'tea'), 'already_claimed');
 select pg_temp.expect((select balance = 20 from my_points()), 'price is paid once');
 select pg_temp.expect((select count(*) = 5 and sum(amount) = 20 from points_ledger), 'history adds up');
 set request.jwt.claim.sub = :owner;

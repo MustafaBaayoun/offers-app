@@ -1,6 +1,6 @@
 "use client";
 
-import { periodLabel, periods, type Lang, type Period } from "@offers/shared";
+import { defaultUses, periodLabel, periods, type Lang, type Period } from "@offers/shared";
 import Link from "next/link";
 import { startTransition, useActionState, useRef } from "react";
 import type { Strings } from "@/lib/i18n";
@@ -8,7 +8,7 @@ import { saveOffer, type FormState } from "../actions";
 
 type Offer = {
   id: string; title_en: string; title_ar: string; percent_off: number; points_price: number;
-  period: Period; last_day: string; max_claims: number | null;
+  period: Period; last_day: string; max_claims: number;
 };
 
 // Adds an offer, or edits the given one and then goes back to the list.
@@ -35,7 +35,7 @@ export function OfferForm({ t, lang, businessId, today, offer, backTo }: {
       <div className="pair">
         <label>{t.percent}<input name="percent" type="number" min={1} max={100} required defaultValue={offer?.percent_off} /></label>
         <label>{t.ends}<input name="ends" type="date" min={today} required defaultValue={offer?.last_day} /></label>
-        <label>{t.limit}<input name="limit" type="number" min={1} max={1000000} defaultValue={offer?.max_claims ?? undefined} /></label>
+        <label>{t.limit}<input name="limit" type="number" min={1} max={1000000} required defaultValue={offer?.max_claims ?? defaultUses} /></label>
         <label>{t.pointsPrice}<input name="points" type="number" min={0} max={1000000} defaultValue={offer?.points_price ?? 0} required /></label>
       </div>
       <label>

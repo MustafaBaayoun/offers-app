@@ -48,13 +48,13 @@ select pg_temp.expect_error(format('select * from offer_stats(%L, ''-infinity'')
 
 -- The number of uses counts all players. Raising it opens the offer again.
 set request.jwt.claim.sub = :player;
-select claim_offer(:'ours') as coupon \gset
+select claim_offer(:'ours', 'test-phone') as coupon \gset
 set request.jwt.claim.sub = :second;
-select pg_temp.expect_error(format('select claim_offer(%L)', :'ours'), 'offer_sold_out');
+select pg_temp.expect_error(format('select claim_offer(%L, ''test-phone'')', :'ours'), 'offer_sold_out');
 set request.jwt.claim.sub = :owner;
 update offers set max_claims = 2, percent_off = 10, period = 'daily', ends_at = now() + interval '1 day' where id = :'ours';
 set request.jwt.claim.sub = :second;
-select pg_temp.expect(claim_offer(:'ours') is not null, 'a higher number of uses opens the offer');
+select pg_temp.expect(claim_offer(:'ours', 'test-phone') is not null, 'a higher number of uses opens the offer');
 set request.jwt.claim.sub = :player;
 select pg_temp.expect((select percent_off = 20 and expires_at > now() + interval '29 days' from coupons where id = :'coupon'),
   'a coupon already taken keeps its discount and last day');

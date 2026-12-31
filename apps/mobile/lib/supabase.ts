@@ -1,5 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { createClient, type AuthError } from "@supabase/supabase-js";
+import { createClient, type AuthError, type UserAttributes } from "@supabase/supabase-js";
 import * as Linking from "expo-linking";
 import * as WebBrowser from "expo-web-browser";
 import { AppState, Platform } from "react-native";
@@ -69,8 +69,15 @@ export async function signInWithGoogle(): Promise<AuthError | { code: string } |
   }
 }
 
+const channel = process.env.EXPO_PUBLIC_PHONE_CODES === "whatsapp" ? "whatsapp" : "sms";
+
 /** Sends a login code to a phone number. New numbers get an account when the code is confirmed. */
 export async function sendPhoneCode(phone: string) {
-  const channel = process.env.EXPO_PUBLIC_PHONE_CODES === "whatsapp" ? "whatsapp" : "sms";
   return (await supabase.auth.signInWithOtp({ phone, options: { channel } })).error;
+}
+
+/** Sends a code that adds a phone number to the account that is logged in. */
+export async function sendNewPhoneCode(phone: string) {
+  // The server reads the channel, but the type of the library does not list it.
+  return (await supabase.auth.updateUser({ phone, channel } as UserAttributes)).error;
 }

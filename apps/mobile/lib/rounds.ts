@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { supabase } from "./supabase";
 
-export type RoundResult = { result: "granted" | "too_short" | "daily_limit" | "unknown_round"; points: number };
+export type RoundResult = { result: "granted" | "too_short" | "daily_limit" | "ad_needed" | "unknown_round"; points: number };
 
 /** Tells the server when a round starts and ends. The server decides on the points and never sees the score. */
 export function useRoundPoints(phase: "ready" | "playing" | "over"): RoundResult | null {

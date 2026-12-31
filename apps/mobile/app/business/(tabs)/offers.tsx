@@ -10,7 +10,7 @@ import { useList } from "../../../lib/useList";
 
 type Offer = {
   id: string; title_en: string; title_ar: string; percent_off: number; points_price: number; period: Period;
-  ends_at: string; max_claims: number | null; status: "live" | "paused" | "draft"; added_by_admin: boolean;
+  ends_at: string; max_claims: number; status: "live" | "paused" | "draft"; added_by_admin: boolean; in_plan: boolean;
 };
 
 export default function BusinessOffers() {
@@ -23,7 +23,7 @@ export default function BusinessOffers() {
     const [current, offers, stats] = await Promise.all([
       reloadBusiness(),
       supabase.from("offers")
-        .select("id, title_en, title_ar, percent_off, points_price, period, ends_at, max_claims, status, added_by_admin")
+        .select("id, title_en, title_ar, percent_off, points_price, period, ends_at, max_claims, status, added_by_admin, in_plan")
         .eq("business_id", business.id)
         .order("created_at", { ascending: false })
         .overrideTypes<Offer[], { merge: false }>(),
@@ -70,7 +70,8 @@ export default function BusinessOffers() {
               <Text style={styles.percent}>{item.percent_off}%</Text>
             </View>
             <Txt muted>{periodLabel[lang][item.period]}</Txt>
-            <Txt muted>{`${b.uses}: \u2066${item.used} / ${item.max_claims ?? "∞"}\u2069 · ${item.points_price ? `${item.points_price} ${t.points}` : b.free} · ${t.until} ${formatDay(item.ends_at)}`}</Txt>
+            <Txt muted>{`${b.uses}: \u2066${item.used} / ${item.max_claims}\u2069 · ${item.points_price ? `${item.points_price} ${t.points}` : b.free} · ${t.until} ${formatDay(item.ends_at)}`}</Txt>
+            {state === "hidden" && <Txt muted>{b.hiddenHelp}</Txt>}
             {item.added_by_admin && <Txt muted>{b.addedByUs}</Txt>}
             {problem?.id === item.id && <Txt error>{problem.text}</Txt>}
             <View style={{ flexDirection: "row", gap: 12 }}>

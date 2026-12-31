@@ -3,6 +3,8 @@
 
 insert into auth.users values (:player, '{"birth_date": "1995-04-01"}'), (:other, '{}');
 update points_settings set rounds_per_day = 2;
+-- Games give points only on a day with a video ad. loopholes.sql tests that part.
+select grant_ad_reward('t0', :player);
 
 set role authenticated;
 set request.jwt.claim.sub = :player;
@@ -42,7 +44,7 @@ select pg_temp.expect((select result = 'daily_limit' from finish_round(:'r4')), 
 set role service_role;
 select pg_temp.expect(grant_ad_reward('t1', :player) = 'granted', 'an ad on the same day');
 set role authenticated;
-select pg_temp.expect((select balance = 14 and rounds_left = 0 from my_points()), 'one balance');
+select pg_temp.expect((select balance = 24 and rounds_left = 0 from my_points()), 'one balance');
 
 select delete_my_account();
 reset role;
